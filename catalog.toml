@@ -111,7 +111,7 @@ license      = "MIT"
 icon         = "apps"
 description  = "Pin shortcuts to your desktop: one block per icon from your Desktop folder, launched on click."
 deprecated   = false
-plugin_api   = 63
+plugin_api   = 51
 tags         = ["desktop", "utility"]
 dependencies = ["xdg-utils"]
 

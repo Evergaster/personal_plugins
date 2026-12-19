@@ -11,7 +11,7 @@
 id           = "evergaster/pinboard"
 name         = "Pinboard"
 version      = "1.0.2"
-plugin_api   = 63
+plugin_api   = 51
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"
