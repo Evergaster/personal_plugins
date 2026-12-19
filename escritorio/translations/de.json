@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Seitenlänge des Symbols in logischen Pixeln.",
   "settings.show_name.label": "Namen anzeigen",
   "settings.show_name.description": "Zeichnet den Namen unter dem Symbol.",
+  "settings.background.label": "Hintergrund",
+  "settings.background.description": "Halbtransparentes Feld hinter dem Symbol.",
   "ui.choose": "Wähle eine Verknüpfung in den Widget-Einstellungen (Feld Verknüpfung). Bis dahin öffnet ein Klick auf einen Eintrag ihn:",
   "ui.empty": "Der Desktop-Ordner ist leer",
   "ui.missing": "Desktop-Ordner nicht gefunden",

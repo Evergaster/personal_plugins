@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Ikonens sida i logiska pixlar.",
   "settings.show_name.label": "Visa namn",
   "settings.show_name.description": "Ritar namnet under ikonen.",
+  "settings.background.label": "Bakgrund",
+  "settings.background.description": "Genomskinlig panel bakom ikonen.",
   "ui.choose": "Välj en genväg i widgetinställningarna (fältet Genväg). Klicka tills dess på valfritt objekt för att starta det:",
   "ui.empty": "Skrivbordsmappen är tom",
   "ui.missing": "Skrivbordsmappen hittades inte",

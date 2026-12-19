@@ -5,6 +5,8 @@
   "settings.icon_size.description": "アイコンの一辺（論理ピクセル）。",
   "settings.show_name.label": "名前を表示",
   "settings.show_name.description": "アイコンの下に名前を描画します。",
+  "settings.background.label": "背景",
+  "settings.background.description": "アイコンの後ろに半透明のパネルを表示します。",
   "ui.choose": "ウィジェット設定の「ショートカット」で項目を選んでください。それまでは、どれかをクリックすると起動します：",
   "ui.empty": "デスクトップフォルダは空です",
   "ui.missing": "デスクトップフォルダが見つかりません",

@@ -9,7 +9,7 @@
 
 id           = "evergaster/escritorio"
 name         = "Acceso Directo"
-version      = "0.3.0"
+version      = "0.4.0"
 plugin_api   = 51
 author       = "evergaster"
 license      = "MIT"
@@ -35,8 +35,8 @@ entry = "icons.luau"
   label_key       = "settings.icon_size.label"
   description_key = "settings.icon_size.description"
   default         = 48
-  min             = 24
-  max             = 128
+  min             = 16
+  max             = 256
   step            = 8
 
   [[desktop_widget.setting]]
@@ -45,3 +45,10 @@ entry = "icons.luau"
   label_key       = "settings.show_name.label"
   description_key = "settings.show_name.description"
   default         = true
+
+  [[desktop_widget.setting]]
+  key             = "background"
+  type            = "bool"
+  label_key       = "settings.background.label"
+  description_key = "settings.background.description"
+  default         = false

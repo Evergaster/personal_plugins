@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Zijde van het pictogram in logische pixels.",
   "settings.show_name.label": "Naam tonen",
   "settings.show_name.description": "Tekent de naam onder het pictogram.",
+  "settings.background.label": "Achtergrond",
+  "settings.background.description": "Doorschijnend paneel achter het pictogram.",
   "ui.choose": "Kies een snelkoppeling in de widgetinstellingen (veld Snelkoppeling). Klik zolang op een item om het te starten:",
   "ui.empty": "De map Bureaublad is leeg",
   "ui.missing": "Map Bureaublad niet gevonden",

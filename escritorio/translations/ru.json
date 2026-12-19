@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Сторона значка в логических пикселях.",
   "settings.show_name.label": "Показывать имя",
   "settings.show_name.description": "Рисует имя под значком.",
+  "settings.background.label": "Фон",
+  "settings.background.description": "Полупрозрачная подложка за значком.",
   "ui.choose": "Выберите ярлык в настройках виджета (поле «Ярлык»). Пока что щёлкните по любому элементу, чтобы запустить его:",
   "ui.empty": "Каталог «Рабочий стол» пуст",
   "ui.missing": "Каталог «Рабочий стол» не найден",

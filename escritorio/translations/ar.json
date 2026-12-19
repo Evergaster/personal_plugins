@@ -5,6 +5,8 @@
   "settings.icon_size.description": "طول ضلع الأيقونة بالبكسل المنطقي.",
   "settings.show_name.label": "إظهار الاسم",
   "settings.show_name.description": "يرسم الاسم أسفل الأيقونة.",
+  "settings.background.label": "الخلفية",
+  "settings.background.description": "لوحة شبه شفافة خلف الأيقونة.",
   "ui.choose": "اختر اختصارًا من إعدادات الودجة (حقل اختصار). حتى ذلك الحين، انقر على أي عنصر لفتحه:",
   "ui.empty": "مجلد سطح المكتب فارغ",
   "ui.missing": "لم يتم العثور على مجلد سطح المكتب",

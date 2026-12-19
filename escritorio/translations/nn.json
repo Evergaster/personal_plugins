@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Sida til ikonet i logiske pikslar.",
   "settings.show_name.label": "Vis namn",
   "settings.show_name.description": "Teiknar namnet under ikonet.",
+  "settings.background.label": "Bakgrunn",
+  "settings.background.description": "Gjennomsiktig panel bak ikonet.",
   "ui.choose": "Vel ein snarveg i widgetinnstillingane (feltet Snarveg). Inntil då startar eit klikk på kva element som helst det:",
   "ui.empty": "Skrivebordsmappa er tom",
   "ui.missing": "Fann ikkje Skrivebordsmappa",

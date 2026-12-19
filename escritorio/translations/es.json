@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Lado del icono en píxeles lógicos.",
   "settings.show_name.label": "Mostrar nombre",
   "settings.show_name.description": "Pinta el nombre debajo del icono.",
+  "settings.background.label": "Fondo",
+  "settings.background.description": "Panel translúcido detrás del icono.",
   "ui.choose": "Elige un acceso en los ajustes del widget (ajuste Acceso). Mientras tanto, haz clic en cualquiera para abrirlo:",
   "ui.empty": "La carpeta Escritorio está vacía",
   "ui.missing": "No se encontró la carpeta Escritorio",

@@ -5,6 +5,8 @@
   "settings.icon_size.description": "אורך צלע הסמל בפיקסלים לוגיים.",
   "settings.show_name.label": "הצג שם",
   "settings.show_name.description": "מצייר את השם מתחת לסמל.",
+  "settings.background.label": "רקע",
+  "settings.background.description": "פאנל שקוף למחצה מאחורי הסמל.",
   "ui.choose": "בחרו קיצור דרך בהגדרות הווידג'ט (שדה קיצור דרך). עד אז, לחיצה על כל פריט תפעיל אותו:",
   "ui.empty": "תיקיית שולחן העבודה ריקה",
   "ui.missing": "תיקיית שולחן העבודה לא נמצאה",

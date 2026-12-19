@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Сторона значка в логічних пікселях.",
   "settings.show_name.label": "Показувати назву",
   "settings.show_name.description": "Малює назву під значком.",
+  "settings.background.label": "Фон",
+  "settings.background.description": "Напівпрозора підкладка за значком.",
   "ui.choose": "Виберіть ярлик у налаштуваннях віджета (поле «Ярлик»). Поки що клацніть будь-який елемент, щоб запустити його:",
   "ui.empty": "Тека «Робочий стіл» порожня",
   "ui.missing": "Теку «Робочий стіл» не знайдено",

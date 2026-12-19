@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Bok ikony w pikselach logicznych.",
   "settings.show_name.label": "Pokaż nazwę",
   "settings.show_name.description": "Rysuje nazwę pod ikoną.",
+  "settings.background.label": "Tło",
+  "settings.background.description": "Półprzezroczysty panel za ikoną.",
   "ui.choose": "Wybierz skrót w ustawieniach widżetu (pole Skrót). Do tego czasu kliknięcie dowolnej pozycji uruchomi ją:",
   "ui.empty": "Folder Pulpit jest pusty",
   "ui.missing": "Nie znaleziono folderu Pulpit",

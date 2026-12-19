@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Lado do ícone em pixels lógicos.",
   "settings.show_name.label": "Mostrar nome",
   "settings.show_name.description": "Desenha o nome abaixo do ícone.",
+  "settings.background.label": "Fundo",
+  "settings.background.description": "Painel translúcido atrás do ícone.",
   "ui.choose": "Escolha um atalho nas configurações do widget (campo Atalho). Enquanto isso, clique em qualquer item para abri-lo:",
   "ui.empty": "A pasta Área de Trabalho está vazia",
   "ui.missing": "Pasta Área de Trabalho não encontrada",

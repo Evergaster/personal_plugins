@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Costat de la icona en píxels lògics.",
   "settings.show_name.label": "Mostra el nom",
   "settings.show_name.description": "Dibuixa el nom sota la icona.",
+  "settings.background.label": "Fons",
+  "settings.background.description": "Panell translúcid darrere la icona.",
   "ui.choose": "Tria una drecera als ajustos del giny (camp Drecera). Mentrestant, fes clic a qualsevol entrada per obrir-la:",
   "ui.empty": "La carpeta Escriptori és buida",
   "ui.missing": "No s'ha trobat la carpeta Escriptori",

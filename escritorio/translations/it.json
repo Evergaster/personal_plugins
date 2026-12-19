@@ -5,6 +5,8 @@
   "settings.icon_size.description": "Lato dell'icona in pixel logici.",
   "settings.show_name.label": "Mostra nome",
   "settings.show_name.description": "Disegna il nome sotto l'icona.",
+  "settings.background.label": "Sfondo",
+  "settings.background.description": "Pannello traslucido dietro l'icona.",
   "ui.choose": "Scegli una scorciatoia nelle impostazioni del widget (campo Scorciatoia). Nel frattempo, fai clic su una voce per avviarla:",
   "ui.empty": "La cartella Scrivania è vuota",
   "ui.missing": "Cartella Scrivania non trovata",
