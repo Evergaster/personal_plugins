@@ -1,0 +1,195 @@
+--!nonstrict
+-- Autocomprobacion del bloque (sin noctalia ni ui de verdad):
+--   luajit escritorio/test.luau    (desde la raiz del repo)
+
+local DIR = "escritorio"
+
+local count = 0
+
+local function eq(actual, expected, message)
+  count = count + 1
+  if actual ~= expected then
+    error(string.format("%s: %s ~= %s", message, tostring(actual), tostring(expected)), 2)
+  end
+end
+
+local function load(path)
+  return assert(loadfile(path))()
+end
+
+local function read(path)
+  local file = assert(io.open(path, "r"))
+  local raw = file:read("*a")
+  file:close()
+  return raw
+end
+
+local desktop = load(DIR .. "/lib/desktop.luau")
+
+-- ── user-dirs.dirs ──────────────────────────────────────────────────────────
+
+eq(desktop.parseUserDirs(nil), nil, "sin archivo")
+eq(desktop.parseUserDirs("# comentario\nXDG_DESKTOP_DIR=\"$HOME/Escritorio\"\n"),
+  "~/Escritorio", "$HOME se vuelve ~")
+eq(desktop.parseUserDirs("XDG_DOWNLOAD_DIR=\"$HOME/Descargas\"\nXDG_DESKTOP_DIR=\"$HOME/Mi Escritorio\""),
+  "~/Mi Escritorio", "solo la primera XDG_DESKTOP_DIR, con espacios")
+eq(desktop.parseUserDirs('XDG_DESKTOP_DIR="/srv/escritorio"'), "/srv/escritorio", "ruta absoluta intacta")
+eq(desktop.parseUserDirs('XDG_DESKTOP_DIR=""'), nil, "valor vacio se ignora")
+
+-- ── .desktop ────────────────────────────────────────────────────────────────
+
+local FORTNITE = [==[
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fortnite
+Exec=env VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains "/home/u/Applications/EpicGamesLauncher.AppImage" "com.epicgames.launcher://apps/fn:4fe75bbc5a674f4f9b356b5c90567da5:Fortnite?action=launch"
+Icon=/home/u/.local/share/com.epicgames.eglv2/shortcut-icons/0d5d520074ffd7aa.png
+Terminal=false
+Categories=Game;
+X-Epic-Games-Launcher-Link=com.epicgames.launcher://apps/fn:4fe75bbc5a674f4f9b356b5c90567da5:Fortnite?action=launch
+]==]
+
+local f = desktop.parseDesktopEntry(FORTNITE, "es")
+eq(f.name, "Fortnite", "nombre de Fortnite")
+eq(f.terminal, false, "Terminal=false")
+eq(f.hidden, false, "Hidden por defecto false")
+eq(f.icon, "/home/u/.local/share/com.epicgames.eglv2/shortcut-icons/0d5d520074ffd7aa.png", "Icon")
+eq(desktop.launchCommand(f),
+  'env VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains "/home/u/Applications/EpicGamesLauncher.AppImage" "com.epicgames.launcher://apps/fn:4fe75bbc5a674f4f9b356b5c90567da5:Fortnite?action=launch"',
+  "Exec de Fortnite intacto (comillas y = dentro del valor)")
+
+local LOCALIZED = [==[
+# comentario
+[Desktop Entry]
+Type=Application
+Name=Files
+Name[es]=Archivos
+Name[es_MX]=Archivos MX
+Exec=nautilus --new-window %U
+Icon=folder
+Terminal=false
+
+[Desktop Action new]
+Name=Nueva ventana
+Exec=nautilus %u
+]==]
+
+local l = desktop.parseDesktopEntry(LOCALIZED, "es_MX")
+eq(l.name, "Archivos MX", "Name[es_MX] exacto")
+local l2 = desktop.parseDesktopEntry(LOCALIZED, "es")
+eq(l2.name, "Archivos", "Name[es] cuando el locale es es")
+local l3 = desktop.parseDesktopEntry(LOCALIZED, "en")
+eq(l3.name, "Files", "Name base cuando no hay traduccion")
+eq(desktop.launchCommand(l2), "nautilus --new-window", "%U se va")
+
+local LINK = "[Desktop Entry]\nType=Link\nName=Web\nURL=https://example.org\nIcon=web-browser\n"
+local k = desktop.parseDesktopEntry(LINK, "es")
+eq(k.type, "Link", "Type=Link")
+eq(k.url, "https://example.org", "URL de Link")
+eq(k.exec, nil, "Link sin Exec")
+
+local HIDDEN = "[Desktop Entry]\nType=Application\nName=Oculto\nExec=true\nHidden=true\nNoDisplay=true\n"
+local h = desktop.parseDesktopEntry(HIDDEN, "es")
+eq(h.hidden, true, "Hidden=true")
+eq(h.nodisplay, true, "NoDisplay=true")
+
+local TERM = "[Desktop Entry]\nType=Application\nName=Terminal\nExec=htop\nTerminal=true\nPath=/home/u/Proyectos\n"
+local t = desktop.parseDesktopEntry(TERM, "es")
+eq(t.terminal, true, "Terminal=true")
+eq(t.path, "/home/u/Proyectos", "Path")
+eq(desktop.launchCommand(t), "cd '/home/u/Proyectos' && htop", "cd previo con comillas")
+
+eq(desktop.parseDesktopEntry("", "es"), nil, "archivo vacio")
+eq(desktop.parseDesktopEntry("[Otro]\nName=X\n", "es"), nil, "sin [Desktop Entry]")
+
+-- ── codigos de campo ────────────────────────────────────────────────────────
+
+eq(desktop.stripFieldCodes("app %f"), "app", "%f")
+eq(desktop.stripFieldCodes("app %F %u %U"), "app", "varios codigos")
+eq(desktop.stripFieldCodes("echo 100%%"), "echo 100%", "%% literal")
+eq(desktop.stripFieldCodes("app %i --x"), "app  --x", "%i se va")
+eq(desktop.stripFieldCodes('"/opt/app" %U   '), '"/opt/app"', "espacios finales sobran")
+eq(desktop.stripFieldCodes("app @@u @@"), "app", "resto de flatpak")
+eq(desktop.launchCommand({}), nil, "sin Exec no hay comando")
+eq(desktop.launchCommand({ exec = "%U" }), nil, "Exec que solo era un codigo queda vacio")
+
+-- ── comillas y orden ────────────────────────────────────────────────────────
+
+eq(desktop.shellQuote("it's a test"), "'it'\\''s a test'", "comilla simple")
+
+local items = {
+  { name = "Outlast" },
+  { name = "Concat" },
+  { name = "atk hub" },
+  { name = "Rocket League®" },
+  { name = "Fortnite" },
+}
+desktop.sortItems(items)
+local order = {}
+for _, item in ipairs(items) do
+  order[#order + 1] = item.name
+end
+eq(table.concat(order, "|"), "atk hub|Concat|Fortnite|Outlast|Rocket League®", "alfabetico sin mayusculas")
+
+eq(desktop.extension("foto.PNG"), "png", "extension en minusculas")
+eq(desktop.extension("carpeta"), "", "sin extension")
+eq(desktop.extension(".oculto"), "oculto", "punto inicial")
+
+-- ── Traducciones ────────────────────────────────────────────────────────────
+-- Mismo juego de claves en los dos idiomas, y ninguna clave que el bloque use o
+-- que su manifiesto declare sin texto: un typo se ve en el log, no en el GUI.
+
+local PREFIXES = { ui = true, settings = true }
+local FILES = { luau = true, toml = true, json = true }
+
+local function keysOf(path)
+  local out = {}
+  for key in read(path):gmatch('"([%w%._]+)"%s*:') do
+    out[key] = true
+  end
+  return out
+end
+
+local english = keysOf(DIR .. "/translations/en.json")
+local spanish = keysOf(DIR .. "/translations/es.json")
+
+local total = 0
+for key in pairs(english) do
+  total = total + 1
+  eq(spanish[key], true, "es.json tiene " .. key)
+end
+for key in pairs(spanish) do
+  eq(english[key], true, "en.json tiene " .. key)
+end
+eq(total > 5, true, "el catalogo de textos no se ha vaciado")
+
+local SOURCES = { DIR .. "/plugin.toml", DIR .. "/icons.luau", DIR .. "/lib/desktop.luau" }
+local used = {}
+for _, path in ipairs(SOURCES) do
+  for key in read(path):gmatch('"([%a]+%.[%w%._]+)"') do
+    if PREFIXES[key:match("^(%a+)%.")] and not FILES[key:match("%.(%a+)$")] then
+      used[key] = true
+    end
+  end
+end
+
+local referenced = 0
+for key in pairs(used) do
+  referenced = referenced + 1
+  eq(english[key], true, "en.json tiene la clave usada " .. key)
+  eq(spanish[key], true, "es.json tiene la clave usada " .. key)
+end
+eq(referenced > 3, true, "se han encontrado las claves del bloque")
+
+-- Claves del manifiesto: cada label_key / description_key tiene texto en los dos.
+for key in read(DIR .. "/plugin.toml"):gmatch('label_key%s*=%s*"([^"]+)"') do
+  eq(english[key], true, "en.json tiene " .. key .. " (manifiesto)")
+  eq(spanish[key], true, "es.json tiene " .. key .. " (manifiesto)")
+end
+for key in read(DIR .. "/plugin.toml"):gmatch('description_key%s*=%s*"([^"]+)"') do
+  eq(english[key], true, "en.json tiene " .. key .. " (manifiesto)")
+  eq(spanish[key], true, "es.json tiene " .. key .. " (manifiesto)")
+end
+
+print(string.format("ok — %d comprobaciones", count))

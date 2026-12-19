@@ -1,0 +1,17 @@
+{
+  "settings.columns.label": "Columns",
+  "settings.columns.description": "How many icons fit per row.",
+
+  "settings.icon_size.label": "Icon size",
+  "settings.icon_size.description": "Icon side in logical pixels.",
+
+  "settings.show_names.label": "Show names",
+  "settings.show_names.description": "Draw the name under every icon.",
+
+  "settings.background.label": "Background",
+  "settings.background.description": "Translucent panel behind the icon grid.",
+
+  "ui.empty": "The Desktop folder is empty",
+  "ui.missing": "Desktop folder not found",
+  "ui.error.title": "Could not launch"
+}

@@ -1,0 +1,56 @@
+# Escritorio — accesos directos del escritorio para Noctalia.
+#
+# Un solo [[desktop_widget]]: pinta los iconos de lo que hay en la carpeta
+# Escritorio del usuario (respeta XDG_DESKTOP_DIR) y lo lanza al clic. Los
+# .desktop se leen de su propio archivo (Name, Exec, Icon, Terminal, Path), asi
+# que no hay que duplicar nada: lo que este en la carpeta es lo que se ve.
+#
+# No crea archivos ni toca la carpeta: solo la lee.
+
+id           = "evergaster/escritorio"
+name         = "Escritorio"
+version      = "0.1.0"
+plugin_api   = 51
+author       = "evergaster"
+license      = "MIT"
+icon         = "apps"
+description  = "Accesos directos en el escritorio: pinta los .desktop, carpetas y archivos de tu carpeta Escritorio y los abre al clic."
+tags         = [ "desktop", "utility", "launcher" ]
+dependencies = []
+
+[[desktop_widget]]
+id    = "icons"
+entry = "icons.luau"
+
+  [[desktop_widget.setting]]
+  key             = "columns"
+  type            = "int"
+  label_key       = "settings.columns.label"
+  description_key = "settings.columns.description"
+  default         = 1
+  min             = 1
+  max             = 6
+
+  [[desktop_widget.setting]]
+  key             = "icon_size"
+  type            = "int"
+  label_key       = "settings.icon_size.label"
+  description_key = "settings.icon_size.description"
+  default         = 48
+  min             = 24
+  max             = 128
+  step            = 8
+
+  [[desktop_widget.setting]]
+  key             = "show_names"
+  type            = "bool"
+  label_key       = "settings.show_names.label"
+  description_key = "settings.show_names.description"
+  default         = true
+
+  [[desktop_widget.setting]]
+  key             = "background"
+  type            = "bool"
+  label_key       = "settings.background.label"
+  description_key = "settings.background.description"
+  default         = false

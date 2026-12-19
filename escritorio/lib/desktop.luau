@@ -1,0 +1,174 @@
+--!nonstrict
+-- desktop.luau — lectura pura de la carpeta Escritorio: user-dirs, entradas
+-- .desktop y armado del comando de lanzamiento.
+-- `noctalia` y `ui` no se tocan aqui: el modulo se carga (y se prueba) sin
+-- Noctalia.
+
+local M = {}
+
+-- Codigos de campo de Exec (especificacion Desktop Entry): %f %F %u %U %d %D
+-- %n %N %i %c %k %v %m se sustituyen por nada; %% es un % literal.
+local FIELD_CODES = {
+  f = true, F = true, u = true, U = true, d = true, D = true,
+  n = true, N = true, i = true, c = true, k = true, v = true, m = true,
+}
+
+-- "XDG_DESKTOP_DIR=\"$HOME/Escritorio\"" -> "~/Escritorio".
+-- Noctalia expande `~` en sus rutas, pero no `$HOME`.
+function M.parseUserDirs(text)
+  if not text then
+    return nil
+  end
+  for line in text:gmatch("[^\r\n]+") do
+    if not line:match("^%s*#") then
+      local value = line:match('^%s*XDG_DESKTOP_DIR%s*=%s*"(.-)"%s*$')
+      if value and value ~= "" then
+        value = value:gsub("^%$HOME/?", "~/")
+        return value
+      end
+    end
+  end
+  return nil
+end
+
+-- Nombre localizado: `Name[es_MX]`, luego `Name[es]`, luego `Name`.
+local function pickName(localized, fallback, lang)
+  if lang and lang ~= "" then
+    local exact = localized[lang]
+    if exact then
+      return exact
+    end
+    local short = lang:match("^([^_%.%-]+)")
+    if short and localized[short] then
+      return localized[short]
+    end
+  end
+  return fallback
+end
+
+-- Devuelve la tabla de la seccion [Desktop Entry], o nil si el archivo no
+-- tiene ninguna. Solo lee la primera seccion Desktop Entry.
+function M.parseDesktopEntry(content, lang)
+  if not content then
+    return nil
+  end
+
+  local data = {
+    terminal = false,
+    hidden = false,
+    nodisplay = false,
+  }
+  local defaultName = nil
+  local localized = {}
+  local inEntry = false
+
+  for line in content:gmatch("[^\r\n]+") do
+    local section = line:match("^%s*%[(.-)%]%s*$")
+    if section then
+      if inEntry then
+        break
+      end
+      inEntry = (section == "Desktop Entry")
+    elseif inEntry then
+      local key, value = line:match("^%s*([^=]+)%s*=%s*(.-)%s*$")
+      if key then
+        if key == "Name" then
+          defaultName = value
+        elseif key == "Exec" then
+          data.exec = value
+        elseif key == "Icon" then
+          data.icon = value
+        elseif key == "Path" then
+          data.path = value
+        elseif key == "URL" then
+          data.url = value
+        elseif key == "Type" then
+          data.type = value
+        elseif key == "Terminal" then
+          data.terminal = (value == "true")
+        elseif key == "Hidden" then
+          data.hidden = (value == "true")
+        elseif key == "NoDisplay" then
+          data.nodisplay = (value == "true")
+        else
+          local lname = key:match("^Name%[(.+)%]$")
+          if lname then
+            localized[lname] = value
+          end
+        end
+      end
+    end
+  end
+
+  data.name = pickName(localized, defaultName, lang)
+
+  if not inEntry then
+    return nil
+  end
+  return data
+end
+
+function M.stripFieldCodes(exec)
+  if not exec then
+    return nil
+  end
+  local out = exec:gsub("%%(.)", function(code)
+    if code == "%" then
+      return "%"
+    elseif FIELD_CODES[code] then
+      return ""
+    end
+    -- Un % desconocido se deja tal cual.
+    return "%" .. code
+  end)
+  out = out:gsub("@@[%w_]*%s*@@", "") -- restos de flatpak (@@u @@)
+  out = out:gsub("%s+$", "")
+  out = out:gsub("^%s+", "")
+  return out
+end
+
+function M.shellQuote(value)
+  return "'" .. value:gsub("'", "'\\''") .. "'"
+end
+
+-- Linea que se pasa a `sh -c`: el Exec sin codigos y, si la entrada declara
+-- Path, un cd previo.
+function M.launchCommand(entry)
+  if not entry then
+    return nil
+  end
+  local cmd = M.stripFieldCodes(entry.exec)
+  if not cmd or cmd == "" then
+    return nil
+  end
+  if entry.path and entry.path ~= "" then
+    cmd = "cd " .. M.shellQuote(entry.path) .. " && " .. cmd
+  end
+  return cmd
+end
+
+-- Alfabetico sin distinguir mayusculas; el desempate por nombre exacto lo
+-- hace el propio table.sort solo si el comparador lo pide (aqui no: dos
+-- archivos que solo cambian en mayusculas quedan en orden estable).
+function M.sortItems(items)
+  table.sort(items, function(a, b)
+    local la = tostring(a.name or ""):lower()
+    local lb = tostring(b.name or ""):lower()
+    if la ~= lb then
+      return la < lb
+    end
+    return tostring(a.name or "") < tostring(b.name or "")
+  end)
+  return items
+end
+
+-- Separar "archivo.txt" en nombre y extension (para elegir icono de respaldo).
+function M.extension(name)
+  if not name then
+    return ""
+  end
+  local ext = name:match("%.([%w]+)$")
+  return ext and ext:lower() or ""
+end
+
+return M

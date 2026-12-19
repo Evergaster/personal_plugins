@@ -1,0 +1,17 @@
+{
+  "settings.columns.label": "Columnas",
+  "settings.columns.description": "Cuantos iconos caben por fila.",
+
+  "settings.icon_size.label": "Tamano del icono",
+  "settings.icon_size.description": "Lado del icono en pixeles logicos.",
+
+  "settings.show_names.label": "Mostrar nombres",
+  "settings.show_names.description": "Pinta el nombre debajo de cada icono.",
+
+  "settings.background.label": "Fondo",
+  "settings.background.description": "Panel translucido detras de la rejilla de iconos.",
+
+  "ui.empty": "La carpeta Escritorio esta vacia",
+  "ui.missing": "No se encontro la carpeta Escritorio",
+  "ui.error.title": "No se pudo lanzar"
+}

@@ -102,3 +102,16 @@ plugin_api   = 26
 tags         = ["desktop", "indicator", "bluetooth"]
 dependencies = ["upower", "bluez"]
 
+[[plugin]]
+id           = "evergaster/escritorio"
+name         = "Escritorio"
+version      = "0.1.0"
+author       = "evergaster"
+license      = "MIT"
+icon         = "apps"
+description  = "Accesos directos en el escritorio: pinta los .desktop, carpetas y archivos de tu carpeta Escritorio y los abre al clic."
+deprecated   = false
+plugin_api   = 51
+tags         = ["desktop", "utility", "launcher"]
+dependencies = []
+
