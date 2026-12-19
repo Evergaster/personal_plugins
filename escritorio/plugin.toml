@@ -8,8 +8,8 @@
 # No crea archivos ni toca la carpeta: solo la lee.
 
 id           = "evergaster/escritorio"
-name         = "Escritorio"
-version      = "0.2.0"
+name         = "Acceso Directo"
+version      = "0.2.1"
 plugin_api   = 51
 author       = "evergaster"
 license      = "MIT"

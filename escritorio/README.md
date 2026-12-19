@@ -1,4 +1,4 @@
-# Escritorio
+# Acceso Directo
 
 Accesos directos en el escritorio para Noctalia: **un bloque por acceso**. Cada
 bloque pinta un icono de lo que ya hay en tu carpeta Escritorio y lo abre al

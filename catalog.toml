@@ -104,8 +104,8 @@ dependencies = ["upower", "bluez"]
 
 [[plugin]]
 id           = "evergaster/escritorio"
-name         = "Escritorio"
-version      = "0.2.0"
+name         = "Acceso Directo"
+version      = "0.2.1"
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"
