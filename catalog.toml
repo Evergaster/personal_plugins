@@ -103,9 +103,9 @@ tags         = ["desktop", "indicator", "bluetooth"]
 dependencies = ["upower", "bluez"]
 
 [[plugin]]
-id           = "evergaster/escritorio"
-name         = "Acceso Directo"
-version      = "1.0.0"
+id           = "evergaster/desktop-shortcuts"
+name         = "Desktop Shortcuts"
+version      = "1.0.1"
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"

@@ -1,8 +1,8 @@
 --!nonstrict
 -- Self-check for the block (no real noctalia or ui):
---   luajit escritorio/test.luau    (from the repo root)
+--   luajit desktop-shortcuts/test.luau    (from the repo root)
 
-local DIR = "escritorio"
+local DIR = "desktop-shortcuts"
 
 local count = 0
 

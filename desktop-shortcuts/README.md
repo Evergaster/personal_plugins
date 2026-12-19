@@ -1,4 +1,4 @@
-# Acceso Directo
+# Desktop Shortcuts
 
 Desktop shortcut blocks for Noctalia: one block per shortcut. Each block draws
 an entry that already lives in your Desktop folder (a `.desktop` launcher, a
@@ -9,7 +9,7 @@ desktop widget editor like any other widget and placed independently.
 
 | Field | Value |
 | --- | --- |
-| ID | `evergaster/escritorio` |
+| ID | `evergaster/desktop-shortcuts` |
 | Entries | Desktop widget: `icons` |
 
 ## Requirements
@@ -20,16 +20,16 @@ commands come from the user's own `.desktop` files, which they manage.
 ## Usage
 
 1. Enable the plugin in **Settings -> Plugins**.
-2. Add one block per shortcut you want: **Desktop widgets -> Add widget -> Acceso
-   Directo** (type `evergaster/escritorio:icons`). Move and resize each block in
-   the desktop widget editor.
-3. Open the block's settings and set **Acceso** to the entry it should show:
+2. Add one block per shortcut you want: **Desktop widgets -> Add widget -> Desktop
+   Shortcuts** (type `evergaster/desktop-shortcuts:icons`). Move and resize each
+   block in the desktop widget editor.
+3. Open the block's settings and set **Shortcut** to the entry it should show:
    the file or folder name in the Desktop folder (`Fortnite.desktop`, `Concat`),
    its visible name (`ATK HUB`, `Rocket League`), a full path, or a unique
    fragment of either (`rocket`).
 4. Click the block to launch the shortcut.
 
-With **Acceso** empty the block lists what the Desktop folder holds: every row
+With **Shortcut** empty the block lists what the Desktop folder holds: every row
 launches its entry, and the list doubles as a reference for the setting. When
 the value matches nothing, or several entries, the block says so instead of
 launching something.
