@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Drecera",
+  "settings.target.description": "Nom del fitxer o carpeta de l'Escriptori (Fortnite.desktop, Concat), el nom visible (ATK HUB, Rocket League) o un camí complet. Si ho deixes buit, el bloc llista el que hi ha disponible.",
+  "settings.icon_size.label": "Mida de la icona",
+  "settings.icon_size.description": "Costat de la icona en píxels lògics.",
+  "settings.show_name.label": "Mostra el nom",
+  "settings.show_name.description": "Dibuixa el nom sota la icona.",
+  "ui.choose": "Tria una drecera als ajustos del giny (camp Drecera). Mentrestant, fes clic a qualsevol entrada per obrir-la:",
+  "ui.empty": "La carpeta Escriptori és buida",
+  "ui.missing": "No s'ha trobat la carpeta Escriptori",
+  "ui.not_found": "No hi ha res a l'Escriptori que es digui {target}",
+  "ui.ambiguous": "Hi ha diverses entrades de l'Escriptori que coincideixen amb {target}: escriu el nom del fitxer",
+  "ui.error.title": "No s'ha pogut iniciar"
+}

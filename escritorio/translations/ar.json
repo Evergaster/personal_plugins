@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "اختصار",
+  "settings.target.description": "اسم الملف أو المجلد في مجلد سطح المكتب (Fortnite.desktop، Concat)، أو اسمه الظاهر (ATK HUB، Rocket League)، أو مسار كامل. إذا تركته فارغًا، تعرض الكتلة العناصر المتاحة.",
+  "settings.icon_size.label": "حجم الأيقونة",
+  "settings.icon_size.description": "طول ضلع الأيقونة بالبكسل المنطقي.",
+  "settings.show_name.label": "إظهار الاسم",
+  "settings.show_name.description": "يرسم الاسم أسفل الأيقونة.",
+  "ui.choose": "اختر اختصارًا من إعدادات الودجة (حقل اختصار). حتى ذلك الحين، انقر على أي عنصر لفتحه:",
+  "ui.empty": "مجلد سطح المكتب فارغ",
+  "ui.missing": "لم يتم العثور على مجلد سطح المكتب",
+  "ui.not_found": "لا يوجد على سطح المكتب شيء باسم {target}",
+  "ui.ambiguous": "تطابق عدة عناصر على سطح المكتب مع {target}: اكتب اسم الملف",
+  "ui.error.title": "تعذّر التشغيل"
+}

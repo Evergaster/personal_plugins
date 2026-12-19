@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Atallo",
+  "settings.target.description": "Nome do ficheiro ou cartafol do teu Escritorio (Fortnite.desktop, Concat), o seu nome visible (ATK HUB, Rocket League) ou un camiño completo. Se o deixas baleiro, o bloque lista o que hai dispoñible.",
+  "settings.icon_size.label": "Tamaño da icona",
+  "settings.icon_size.description": "Lado da icona en píxeles lóxicos.",
+  "settings.show_name.label": "Mostrar nome",
+  "settings.show_name.description": "Debuxa o nome debaixo da icona.",
+  "ui.choose": "Escolle un atallo nos axustes do widget (campo Atallo). Mentres tanto, preme en calquera entrada para abrila:",
+  "ui.empty": "O cartafol Escritorio está baleiro",
+  "ui.missing": "Non se atopou o cartafol Escritorio",
+  "ui.not_found": "No Escritorio non hai nada chamado {target}",
+  "ui.ambiguous": "Hai varias entradas no Escritorio que coinciden con {target}: escribe o nome do ficheiro",
+  "ui.error.title": "Non se puido iniciar"
+}

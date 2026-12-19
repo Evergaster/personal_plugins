@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "קיצור דרך",
+  "settings.target.description": "שם הקובץ או התיקייה בתיקיית שולחן העבודה שלך (Fortnite.desktop, Concat), השם המוצג (ATK HUB, Rocket League) או נתיב מלא. אם משאירים ריק, הבלוק יציג את מה שזמין.",
+  "settings.icon_size.label": "גודל סמל",
+  "settings.icon_size.description": "אורך צלע הסמל בפיקסלים לוגיים.",
+  "settings.show_name.label": "הצג שם",
+  "settings.show_name.description": "מצייר את השם מתחת לסמל.",
+  "ui.choose": "בחרו קיצור דרך בהגדרות הווידג'ט (שדה קיצור דרך). עד אז, לחיצה על כל פריט תפעיל אותו:",
+  "ui.empty": "תיקיית שולחן העבודה ריקה",
+  "ui.missing": "תיקיית שולחן העבודה לא נמצאה",
+  "ui.not_found": "אין בשולחן העבודה שום דבר בשם {target}",
+  "ui.ambiguous": "כמה פריטים בשולחן העבודה תואמים ל-{target}: הקלידו את שם הקובץ",
+  "ui.error.title": "ההפעלה נכשלה"
+}

@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Zástupce",
+  "settings.target.description": "Název souboru nebo složky na ploše (Fortnite.desktop, Concat), její zobrazovaný název (ATK HUB, Rocket League) nebo úplná cesta. Ponecháte-li prázdné, blok vypíše dostupné položky.",
+  "settings.icon_size.label": "Velikost ikony",
+  "settings.icon_size.description": "Strana ikony v logických pixelech.",
+  "settings.show_name.label": "Zobrazit název",
+  "settings.show_name.description": "Kreslí název pod ikonou.",
+  "ui.choose": "Vyberte zástupce v nastavení widgetu (pole Zástupce). Zatím kliknutím na libovolnou položku ji spustíte:",
+  "ui.empty": "Složka Plocha je prázdná",
+  "ui.missing": "Složka Plocha nebyla nalezena",
+  "ui.not_found": "Na ploše není nic s názvem {target}",
+  "ui.ambiguous": "Více položek na ploše odpovídá {target}: zadejte název souboru",
+  "ui.error.title": "Nepodařilo se spustit"
+}

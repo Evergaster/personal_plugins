@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "ショートカット",
+  "settings.target.description": "デスクトップフォルダ内のファイルまたはフォルダ名（Fortnite.desktop、Concat）、表示名（ATK HUB、Rocket League）、またはフルパス。空欄のままにすると、利用可能な項目の一覧が表示されます。",
+  "settings.icon_size.label": "アイコンサイズ",
+  "settings.icon_size.description": "アイコンの一辺（論理ピクセル）。",
+  "settings.show_name.label": "名前を表示",
+  "settings.show_name.description": "アイコンの下に名前を描画します。",
+  "ui.choose": "ウィジェット設定の「ショートカット」で項目を選んでください。それまでは、どれかをクリックすると起動します：",
+  "ui.empty": "デスクトップフォルダは空です",
+  "ui.missing": "デスクトップフォルダが見つかりません",
+  "ui.not_found": "デスクトップに {target} という項目はありません",
+  "ui.ambiguous": "デスクトップに {target} に一致する項目が複数あります: ファイル名を入力してください",
+  "ui.error.title": "起動できませんでした"
+}

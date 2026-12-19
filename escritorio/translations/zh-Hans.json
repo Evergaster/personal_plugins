@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "快捷方式",
+  "settings.target.description": "桌面文件夹中的文件或文件夹名（Fortnite.desktop、Concat）、其显示名称（ATK HUB、Rocket League）或完整路径。留空时，该块会列出可用项目。",
+  "settings.icon_size.label": "图标大小",
+  "settings.icon_size.description": "图标的边长（逻辑像素）。",
+  "settings.show_name.label": "显示名称",
+  "settings.show_name.description": "在图标下方显示名称。",
+  "ui.choose": "请在小组件设置中选择一个快捷方式（“快捷方式”项）。在此之前，点击任一条目即可打开它：",
+  "ui.empty": "桌面文件夹是空的",
+  "ui.missing": "找不到桌面文件夹",
+  "ui.not_found": "桌面文件夹中没有名为 {target} 的项目",
+  "ui.ambiguous": "桌面中有多个项目匹配 {target}：请输入文件名",
+  "ui.error.title": "无法启动"
+}

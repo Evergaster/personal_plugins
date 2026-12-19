@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Skrót",
+  "settings.target.description": "Nazwa pliku lub folderu na Pulpicie (Fortnite.desktop, Concat), jego widoczna nazwa (ATK HUB, Rocket League) albo pełna ścieżka. Puste pole oznacza listę dostępnych elementów.",
+  "settings.icon_size.label": "Rozmiar ikony",
+  "settings.icon_size.description": "Bok ikony w pikselach logicznych.",
+  "settings.show_name.label": "Pokaż nazwę",
+  "settings.show_name.description": "Rysuje nazwę pod ikoną.",
+  "ui.choose": "Wybierz skrót w ustawieniach widżetu (pole Skrót). Do tego czasu kliknięcie dowolnej pozycji uruchomi ją:",
+  "ui.empty": "Folder Pulpit jest pusty",
+  "ui.missing": "Nie znaleziono folderu Pulpit",
+  "ui.not_found": "Na Pulpicie nie ma nic o nazwie {target}",
+  "ui.ambiguous": "Więcej elementów na Pulpicie pasuje do {target}: wpisz nazwę pliku",
+  "ui.error.title": "Nie udało się uruchomić"
+}

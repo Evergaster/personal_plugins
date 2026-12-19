@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Snelkoppeling",
+  "settings.target.description": "Bestands- of mapnaam in je Bureaubladmap (Fortnite.desktop, Concat), de zichtbare naam (ATK HUB, Rocket League) of een volledig pad. Laat je het leeg, dan toont het blok wat er beschikbaar is.",
+  "settings.icon_size.label": "Pictogramgrootte",
+  "settings.icon_size.description": "Zijde van het pictogram in logische pixels.",
+  "settings.show_name.label": "Naam tonen",
+  "settings.show_name.description": "Tekent de naam onder het pictogram.",
+  "ui.choose": "Kies een snelkoppeling in de widgetinstellingen (veld Snelkoppeling). Klik zolang op een item om het te starten:",
+  "ui.empty": "De map Bureaublad is leeg",
+  "ui.missing": "Map Bureaublad niet gevonden",
+  "ui.not_found": "Niets op je Bureaublad heet {target}",
+  "ui.ambiguous": "Meerdere items op je Bureaublad komen overeen met {target}: typ de bestandsnaam",
+  "ui.error.title": "Kon niet starten"
+}

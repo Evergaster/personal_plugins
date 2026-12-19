@@ -31,16 +31,35 @@ function M.parseUserDirs(text)
   return nil
 end
 
--- Nombre localizado: `Name[es_MX]`, luego `Name[es]`, luego `Name`.
+-- Nombres candidatos para `Name[...]` de un codigo de idioma de Noctalia:
+-- `es`, `es_MX`, `es-MX` y el idioma base (`pt-BR` -> `pt`). Los .desktop
+-- usan guion bajo (`Name[pt_BR]`) y Noctalia guion (`pt-BR`).
+local function nameCandidates(lang)
+  local out = {}
+  local function add(value)
+    if value and value ~= "" then
+      for _, seen in ipairs(out) do
+        if seen == value then
+          return
+        end
+      end
+      out[#out + 1] = value
+    end
+  end
+  add(lang)
+  add((lang:gsub("-", "_")))
+  add((lang:gsub("_", "-")))
+  add(lang:match("^([^_%.%-]+)"))
+  return out
+end
+
+-- Nombre localizado: primer candidato que exista y, si no, el `Name` base.
 local function pickName(localized, fallback, lang)
   if lang and lang ~= "" then
-    local exact = localized[lang]
-    if exact then
-      return exact
-    end
-    local short = lang:match("^([^_%.%-]+)")
-    if short and localized[short] then
-      return localized[short]
+    for _, candidate in ipairs(nameCandidates(lang)) do
+      if localized[candidate] then
+        return localized[candidate]
+      end
     end
   end
   return fallback

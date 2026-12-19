@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Lối tắt",
+  "settings.target.description": "Tên tệp hoặc thư mục trong thư mục Màn hình nền của bạn (Fortnite.desktop, Concat), tên hiển thị (ATK HUB, Rocket League) hoặc đường dẫn đầy đủ. Để trống thì khối sẽ liệt kê những gì có sẵn.",
+  "settings.icon_size.label": "Cỡ biểu tượng",
+  "settings.icon_size.description": "Cạnh biểu tượng theo pixel logic.",
+  "settings.show_name.label": "Hiện tên",
+  "settings.show_name.description": "Vẽ tên bên dưới biểu tượng.",
+  "ui.choose": "Chọn một lối tắt trong phần cài đặt của tiện ích (mục Lối tắt). Trong lúc đó, bấm vào bất kỳ mục nào để mở:",
+  "ui.empty": "Thư mục Màn hình nền trống",
+  "ui.missing": "Không tìm thấy thư mục Màn hình nền",
+  "ui.not_found": "Trên Màn hình nền không có gì tên là {target}",
+  "ui.ambiguous": "Có nhiều mục trên Màn hình nền khớp với {target}: hãy nhập tên tệp",
+  "ui.error.title": "Không mở được"
+}

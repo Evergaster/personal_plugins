@@ -83,6 +83,13 @@ local l3 = desktop.parseDesktopEntry(LOCALIZED, "en")
 eq(l3.name, "Files", "Name base cuando no hay traduccion")
 eq(desktop.launchCommand(l2), "nautilus --new-window", "%U se va")
 
+local localizedPt = desktop.parseDesktopEntry(
+  "[Desktop Entry]\nType=Application\nName=Files\nName[pt]=Arquivos PT\nName[pt_BR]=Arquivos BR\nExec=true\n", "pt-BR")
+eq(localizedPt.name, "Arquivos BR", "Name[pt_BR] con codigo pt-BR (guion a guion bajo)")
+local localizedDe = desktop.parseDesktopEntry(
+  "[Desktop Entry]\nType=Application\nName=Dateien\nExec=true\n", "de")
+eq(localizedDe.name, "Dateien", "Name sin traduccion: queda el base")
+
 local LINK = "[Desktop Entry]\nType=Link\nName=Web\nURL=https://example.org\nIcon=web-browser\n"
 local k = desktop.parseDesktopEntry(LINK, "es")
 eq(k.type, "Link", "Type=Link")
@@ -184,18 +191,40 @@ local function keysOf(path)
   return out
 end
 
-local english = keysOf(DIR .. "/translations/en.json")
-local spanish = keysOf(DIR .. "/translations/es.json")
+local function translationFiles()
+  local files = {}
+  local pipe = assert(io.popen("ls " .. DIR .. "/translations 2>/dev/null"))
+  for name in pipe:lines() do
+    if name:match("%.json$") then
+      files[#files + 1] = name
+    end
+  end
+  pipe:close()
+  table.sort(files)
+  return files
+end
 
+local FILES_AVAILABLE = translationFiles()
+eq(#FILES_AVAILABLE >= 10, true, "hay archivos de traduccion")
+
+local english = keysOf(DIR .. "/translations/en.json")
 local total = 0
 for key in pairs(english) do
   total = total + 1
-  eq(spanish[key], true, "es.json tiene " .. key)
-end
-for key in pairs(spanish) do
-  eq(english[key], true, "en.json tiene " .. key)
 end
 eq(total > 5, true, "el catalogo de textos no se ha vaciado")
+
+-- Todos los idiomas declaran exactamente las mismas claves que en.json: uno
+-- a medias muestra el texto en ingles a la mitad y nadie lo nota.
+for _, file in ipairs(FILES_AVAILABLE) do
+  local keys = keysOf(DIR .. "/translations/" .. file)
+  for key in pairs(english) do
+    eq(keys[key], true, file .. " tiene " .. key)
+  end
+  for key in pairs(keys) do
+    eq(english[key], true, "en.json tiene " .. key .. " (sobra en " .. file .. ")")
+  end
+end
 
 local SOURCES = { DIR .. "/plugin.toml", DIR .. "/icons.luau", DIR .. "/lib/desktop.luau" }
 local used = {}
@@ -211,18 +240,15 @@ local referenced = 0
 for key in pairs(used) do
   referenced = referenced + 1
   eq(english[key], true, "en.json tiene la clave usada " .. key)
-  eq(spanish[key], true, "es.json tiene la clave usada " .. key)
 end
 eq(referenced > 3, true, "se han encontrado las claves del bloque")
 
--- Claves del manifiesto: cada label_key / description_key tiene texto en los dos.
+-- Claves del manifiesto: cada label_key / description_key tiene texto.
 for key in read(DIR .. "/plugin.toml"):gmatch('label_key%s*=%s*"([^"]+)"') do
   eq(english[key], true, "en.json tiene " .. key .. " (manifiesto)")
-  eq(spanish[key], true, "es.json tiene " .. key .. " (manifiesto)")
 end
 for key in read(DIR .. "/plugin.toml"):gmatch('description_key%s*=%s*"([^"]+)"') do
   eq(english[key], true, "en.json tiene " .. key .. " (manifiesto)")
-  eq(spanish[key], true, "es.json tiene " .. key .. " (manifiesto)")
 end
 
 print(string.format("ok — %d comprobaciones", count))

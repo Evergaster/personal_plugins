@@ -31,6 +31,21 @@ La carpeta sale de `XDG_DESKTOP_DIR` en `~/.config/user-dirs.dirs`; si no esta,
 usa `~/Escritorio`. La lista se refresca sola cada 3 segundos: si anades o
 borras algo en la carpeta, se ve sin tocar nada.
 
+## Idiomas
+
+Los textos del bloque (ajustes, lista, avisos) siguen el idioma de Noctalia:
+**Settings -> Shell -> Language** o `shell.lang` en `config.toml`
+(`noctalia msg config-set shell.lang '"ja"'`). Noctalia carga `en.json` y encima
+`translations/<codigo>.json`; lo que falte cae al ingles.
+
+Traen archivo propio: `ar`, `ca`, `cs`, `de`, `en`, `es`, `fr`, `gl-ES`, `he`,
+`hu`, `it`, `ja`, `ko`, `nl`, `nn`, `pl`, `pt-BR`, `ro`, `ru`, `sv`, `th`, `tr`,
+`uk-UA`, `vi`, `zh-Hans`, `zh-Hant`. Los codigos `be`, `be-Latn`, `ku` y
+`en-GB` caen al ingles.
+
+El mismo `shell.lang` elige el `Name[...]` localizado de los `.desktop`
+(`Name[es_MX]`, `Name[pt_BR]`, `Name[es]`...).
+
 ## Requisitos
 
 Ninguno.

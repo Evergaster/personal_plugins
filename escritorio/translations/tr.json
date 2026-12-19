@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "Kısayol",
+  "settings.target.description": "Masaüstü klasöründeki dosya veya klasör adı (Fortnite.desktop, Concat), görünen adı (ATK HUB, Rocket League) ya da tam yol. Boş bırakılırsa blok kullanılabilir öğeleri listeler.",
+  "settings.icon_size.label": "Simge boyutu",
+  "settings.icon_size.description": "Simgenin mantıksal piksel cinsinden kenarı.",
+  "settings.show_name.label": "Adı göster",
+  "settings.show_name.description": "Adı simgenin altına yazar.",
+  "ui.choose": "Araç takımı ayarlarından bir kısayol seçin (Kısayol alanı). O zamana kadar herhangi bir öğeye tıklamak onu açar:",
+  "ui.empty": "Masaüstü klasörü boş",
+  "ui.missing": "Masaüstü klasörü bulunamadı",
+  "ui.not_found": "Masaüstünde {target} adlı bir şey yok",
+  "ui.ambiguous": "Masaüstünde {target} ile eşleşen birden fazla öğe var: dosya adını yazın",
+  "ui.error.title": "Başlatılamadı"
+}

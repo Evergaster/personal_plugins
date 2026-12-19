@@ -1,0 +1,14 @@
+{
+  "settings.target.label": "捷徑",
+  "settings.target.description": "桌面資料夾中的檔案或資料夾名稱（Fortnite.desktop、Concat）、顯示名稱（ATK HUB、Rocket League）或完整路徑。留空時，這個區塊會列出可用項目。",
+  "settings.icon_size.label": "圖示大小",
+  "settings.icon_size.description": "圖示邊長（邏輯像素）。",
+  "settings.show_name.label": "顯示名稱",
+  "settings.show_name.description": "在圖示下方顯示名稱。",
+  "ui.choose": "請在小工具設定中選擇一個捷徑（「捷徑」欄位）。在此之前，點選任一項目即可開啟：",
+  "ui.empty": "桌面資料夾是空的",
+  "ui.missing": "找不到桌面資料夾",
+  "ui.not_found": "桌面資料夾中沒有名為 {target} 的項目",
+  "ui.ambiguous": "桌面中有多個項目符合 {target}：請輸入檔案名稱",
+  "ui.error.title": "無法啟動"
+}
