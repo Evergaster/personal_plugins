@@ -1,21 +1,23 @@
 --!nonstrict
--- icons.luau — bloque de escritorio: los accesos directos de ~/Escritorio.
+-- icons.luau — bloque de escritorio: un acceso directo de ~/Escritorio.
 --
--- Lee la carpeta (XDG_DESKTOP_DIR, con ~/Escritorio de respaldo), pinta un
--- icono por entrada y la lanza al clic:
+-- Cada instancia del bloque pinta UN acceso de la carpeta (XDG_DESKTOP_DIR, con
+-- ~/Escritorio de respaldo) y lo lanza al clic:
 --   * .desktop de tipo Application -> su Exec (lo manda al terminal si Terminal=true)
 --   * .desktop de tipo Link        -> su URL con xdg-open
 --   * carpeta                      -> xdg-open
 --   * archivo suelto               -> xdg-open
+-- El acceso lo elige el ajuste `target` de la instancia. Vacio = el bloque
+-- lista los accesos disponibles (se pueden lanzar desde ahi) y invita a fijar
+-- uno en los ajustes del widget.
 -- No crea ni modifica nada en la carpeta: solo la lee.
 
 local desktop = require("./lib/desktop.luau")
 
 local settings = {
-  columns = math.max(1, math.floor(tonumber(noctalia.getConfig("columns")) or 1)),
+  target = tostring(noctalia.getConfig("target") or ""),
   icon = math.max(16, math.floor(tonumber(noctalia.getConfig("icon_size")) or 48)),
-  names = noctalia.getConfig("show_names") ~= false,
-  background = noctalia.getConfig("background") == true,
+  showName = noctalia.getConfig("show_name") ~= false,
   lang = noctalia.getSetting("shell.lang") or "",
   onSurface = noctalia.getColor("on_surface") or "#ffffff",
 }
@@ -39,8 +41,8 @@ local EXT_ICONS = {
 local iconCache = {}
 local lastSignature = nil
 
-local function tr(key)
-  return noctalia.tr(key)
+local function tr(key, subst)
+  return noctalia.tr(key, subst)
 end
 
 local function desktopDir()
@@ -92,6 +94,7 @@ local function readItems(dir)
       if isDir or content == nil then
         items[#items + 1] = {
           key = "d:" .. name,
+          file = name,
           kind = "folder",
           label = name,
           icon = resolveIcon("folder", settings.icon),
@@ -113,6 +116,7 @@ local function readItems(dir)
           if kind then
             items[#items + 1] = {
               key = "a:" .. name,
+              file = name,
               kind = kind,
               label = entry.name,
               icon = resolveIcon(entry.icon or "application-x-executable", settings.icon),
@@ -126,6 +130,7 @@ local function readItems(dir)
         local ext = desktop.extension(name)
         items[#items + 1] = {
           key = "f:" .. name,
+          file = name,
           kind = "file",
           label = name,
           icon = resolveIcon(EXT_ICONS[ext] or "text-x-generic", settings.icon),
@@ -162,24 +167,21 @@ local function launch(item)
   end
 end
 
-local function itemBox(item, cellWidth)
-  local children = {}
+local function iconNode(item, px)
   if item.icon then
-    children[#children + 1] = ui.image({
-      path = item.icon,
-      width = settings.icon,
-      height = settings.icon,
-      fit = "contain",
-    })
-  else
-    children[#children + 1] = ui.glyph({
-      name = item.kind == "folder" and "folder" or "file",
-      size = math.floor(settings.icon * 0.8),
-      color = settings.onSurface,
-    })
+    return ui.image({ path = item.icon, width = px, height = px, fit = "contain" })
   end
+  return ui.glyph({
+    name = item.kind == "folder" and "folder" or "file",
+    size = math.floor(px * 0.8),
+    color = settings.onSurface,
+  })
+end
 
-  if settings.names then
+-- El acceso ya elegido: icono grande y su nombre debajo, todo clicable.
+local function singleView(item)
+  local children = { iconNode(item, settings.icon) }
+  if settings.showName then
     children[#children + 1] = ui.label({
       text = item.label,
       fontSize = 12,
@@ -187,14 +189,14 @@ local function itemBox(item, cellWidth)
       color = settings.onSurface,
       shadow = true,
       textAlign = "center",
-      maxWidth = cellWidth - 12,
+      maxWidth = settings.icon + 32,
       maxLines = 2,
     })
   end
 
   return ui.column({
-    key = item.key,
-    width = cellWidth,
+    key = "single",
+    width = settings.icon + 44,
     align = "center",
     gap = 4,
     padding = 6,
@@ -205,48 +207,57 @@ local function itemBox(item, cellWidth)
   }, children)
 end
 
-local function render(items)
-  local cellWidth = settings.icon + 44
-  local gap = 4
+local function messageView(text)
+  return ui.column({ align = "center", padding = 8 }, {
+    ui.label({
+      text = text,
+      fontSize = 12,
+      color = settings.onSurface,
+      shadow = true,
+      textAlign = "center",
+      maxWidth = 220,
+      maxLines = 4,
+    }),
+  })
+end
 
-  if #items == 0 then
-    desktopWidget.render(ui.column({ align = "center", padding = 10 }, {
+-- Sin acceso elegido: la lista de lo que hay en la carpeta. Cada fila lanza su
+-- acceso; para fijar uno se escribe su nombre en el ajuste `target` del widget.
+local function listView(items)
+  local children = {
+    ui.label({
+      text = tr("ui.choose"),
+      fontSize = 11,
+      color = settings.onSurface,
+      shadow = true,
+      maxWidth = 220,
+      maxLines = 4,
+    }),
+  }
+
+  for _, item in ipairs(items) do
+    children[#children + 1] = ui.row({
+      key = item.key,
+      gap = 8,
+      align = "center",
+      padding = 4,
+      radius = 8,
+      onClick = function()
+        launch(item)
+      end,
+    }, {
+      iconNode(item, 24),
       ui.label({
-        text = tr("ui.empty"),
+        text = item.label,
         fontSize = 12,
         color = settings.onSurface,
         shadow = true,
-        textAlign = "center",
+        maxLines = 1,
       }),
-    }))
-    return
+    })
   end
 
-  local rows = {}
-  local row = {}
-  for index, item in ipairs(items) do
-    row[#row + 1] = itemBox(item, cellWidth)
-    if #row == settings.columns or index == #items then
-      rows[#rows + 1] = ui.row({ gap = gap, align = "start" }, row)
-      row = {}
-    end
-  end
-
-  local root
-  if settings.background then
-    root = ui.column({
-      width = "fill",
-      align = "center",
-      gap = gap,
-      padding = 10,
-      radius = 18,
-      fill = "surface/0.55",
-    }, rows)
-  else
-    root = ui.column({ gap = gap, align = "center" }, rows)
-  end
-
-  desktopWidget.render(root)
+  return ui.column({ align = "start", gap = 2, padding = 4 }, children)
 end
 
 local function refresh()
@@ -254,25 +265,38 @@ local function refresh()
   local items, signature = readItems(dir)
   if items == nil then
     -- La carpeta no existe (todavia): se dice una vez y se vuelve a probar.
-    if lastSignature ~= "missing:" .. dir then
-      lastSignature = "missing:" .. dir
-      desktopWidget.render(ui.column({ align = "center", padding = 10 }, {
-        ui.label({
-          text = tr("ui.missing"),
-          fontSize = 12,
-          color = settings.onSurface,
-          shadow = true,
-          textAlign = "center",
-        }),
-      }))
+    local sig = "missing:" .. dir
+    if lastSignature ~= sig then
+      lastSignature = sig
+      desktopWidget.render(messageView(tr("ui.missing")))
     end
     return
   end
-  if signature == lastSignature then
+
+  local sig = table.concat({
+    dir, settings.target, tostring(settings.icon), tostring(settings.showName), signature,
+  }, "|")
+  if sig == lastSignature then
     return
   end
-  lastSignature = signature
-  render(items)
+  lastSignature = sig
+
+  if settings.target == "" then
+    if #items == 0 then
+      desktopWidget.render(messageView(tr("ui.empty")))
+    else
+      desktopWidget.render(listView(items))
+    end
+    return
+  end
+
+  local item, why = desktop.resolveTarget(items, settings.target)
+  if item == nil then
+    local key = why == "ambiguo" and "ui.ambiguous" or "ui.not_found"
+    desktopWidget.render(messageView(tr(key, { target = settings.target })))
+    return
+  end
+  desktopWidget.render(singleView(item))
 end
 
 function update()

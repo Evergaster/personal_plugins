@@ -105,11 +105,11 @@ dependencies = ["upower", "bluez"]
 [[plugin]]
 id           = "evergaster/escritorio"
 name         = "Escritorio"
-version      = "0.1.0"
+version      = "0.2.0"
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"
-description  = "Accesos directos en el escritorio: pinta los .desktop, carpetas y archivos de tu carpeta Escritorio y los abre al clic."
+description  = "Acceso directo de escritorio: un bloque por icono, que pinta y abre lo que hay en tu carpeta Escritorio."
 deprecated   = false
 plugin_api   = 51
 tags         = ["desktop", "utility", "launcher"]

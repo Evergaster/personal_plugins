@@ -118,23 +118,56 @@ eq(desktop.launchCommand({ exec = "%U" }), nil, "Exec que solo era un codigo que
 
 eq(desktop.shellQuote("it's a test"), "'it'\\''s a test'", "comilla simple")
 
-local items = {
-  { name = "Outlast" },
-  { name = "Concat" },
-  { name = "atk hub" },
-  { name = "Rocket League®" },
-  { name = "Fortnite" },
+local sorted = {
+  { label = "Outlast" },
+  { label = "Concat" },
+  { label = "atk hub" },
+  { label = "Rocket League®" },
+  { label = "Fortnite" },
 }
-desktop.sortItems(items)
+desktop.sortItems(sorted)
 local order = {}
-for _, item in ipairs(items) do
-  order[#order + 1] = item.name
+for _, item in ipairs(sorted) do
+  order[#order + 1] = item.label
 end
 eq(table.concat(order, "|"), "atk hub|Concat|Fortnite|Outlast|Rocket League®", "alfabetico sin mayusculas")
 
 eq(desktop.extension("foto.PNG"), "png", "extension en minusculas")
 eq(desktop.extension("carpeta"), "", "sin extension")
 eq(desktop.extension(".oculto"), "oculto", "punto inicial")
+
+-- ── resolver el acceso de un bloque ─────────────────────────────────────────
+-- Misma forma que arma icons.luau: `file` = nombre en disco, `label` = visible.
+
+local ESCR = "/home/u/Escritorio"
+local available = {
+  { file = "brave-mhjpomocnjdkdgnfpnpgknjpecdjigic-Default.desktop", label = "ATK HUB", path = ESCR .. "/brave-mhjpomocnjdkdgnfpnpgknjpecdjigic-Default.desktop" },
+  { file = "Concat", label = "Concat", path = ESCR .. "/Concat" },
+  { file = "Fortnite.desktop", label = "Fortnite", path = ESCR .. "/Fortnite.desktop" },
+  { file = "Outlast.desktop", label = "Outlast", path = ESCR .. "/Outlast.desktop" },
+  { file = "Rocket League®.desktop", label = "Rocket League®", path = ESCR .. "/Rocket League®.desktop" },
+}
+
+local function picked(target)
+  local item, why = desktop.resolveTarget(available, target)
+  return item and item.label or nil, why
+end
+
+eq(picked("Fortnite.desktop"), "Fortnite", "nombre de archivo exacto")
+eq(picked("fortnite.DESKTOP"), "Fortnite", "nombre de archivo sin distinguir mayusculas")
+eq(picked("Concat"), "Concat", "carpeta por su nombre")
+eq(picked("ATK HUB"), "ATK HUB", "nombre visible (el archivo se llama brave-...)")
+eq(picked("Rocket League®"), "Rocket League®", "nombre visible con simbolo")
+eq(picked("atk"), "ATK HUB", "trozo unico del nombre visible")
+eq(picked("Fort"), "Fortnite", "trozo unico del nombre de archivo")
+eq(picked(ESCR .. "/Outlast.desktop"), "Outlast", "ruta absoluta")
+eq(picked("~/Escritorio/Outlast.desktop"), nil, "ruta con ~ no es absoluta: no resuelve")
+eq(picked(""), nil, "vacio = sin acceso elegido")
+eq(picked("no existe"), nil, "ausente")
+
+local ambiguous, whyAmbiguous = picked("o")
+eq(ambiguous, nil, "trozo compartido no elige")
+eq(whyAmbiguous, "ambiguo", "se avisa que es ambiguo")
 
 -- ── Traducciones ────────────────────────────────────────────────────────────
 -- Mismo juego de claves en los dos idiomas, y ninguna clave que el bloque use o

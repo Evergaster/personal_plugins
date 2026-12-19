@@ -1,20 +1,20 @@
 # Escritorio — accesos directos del escritorio para Noctalia.
 #
-# Un solo [[desktop_widget]]: pinta los iconos de lo que hay en la carpeta
-# Escritorio del usuario (respeta XDG_DESKTOP_DIR) y lo lanza al clic. Los
-# .desktop se leen de su propio archivo (Name, Exec, Icon, Terminal, Path), asi
-# que no hay que duplicar nada: lo que este en la carpeta es lo que se ve.
+# Un [[desktop_widget]] por acceso: cada instancia pinta UN icono de la carpeta
+# Escritorio del usuario (respeta XDG_DESKTOP_DIR) y lo lanza al clic. Se anaden
+# desde el editor de escritorio como cualquier widget y se colocan por separado.
+# El acceso de cada instancia lo elige su ajuste `target`.
 #
 # No crea archivos ni toca la carpeta: solo la lee.
 
 id           = "evergaster/escritorio"
 name         = "Escritorio"
-version      = "0.1.0"
+version      = "0.2.0"
 plugin_api   = 51
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"
-description  = "Accesos directos en el escritorio: pinta los .desktop, carpetas y archivos de tu carpeta Escritorio y los abre al clic."
+description  = "Acceso directo de escritorio: un bloque por icono, que pinta y abre lo que hay en tu carpeta Escritorio."
 tags         = [ "desktop", "utility", "launcher" ]
 dependencies = []
 
@@ -23,13 +23,11 @@ id    = "icons"
 entry = "icons.luau"
 
   [[desktop_widget.setting]]
-  key             = "columns"
-  type            = "int"
-  label_key       = "settings.columns.label"
-  description_key = "settings.columns.description"
-  default         = 1
-  min             = 1
-  max             = 6
+  key             = "target"
+  type            = "string"
+  label_key       = "settings.target.label"
+  description_key = "settings.target.description"
+  default         = ""
 
   [[desktop_widget.setting]]
   key             = "icon_size"
@@ -42,15 +40,8 @@ entry = "icons.luau"
   step            = 8
 
   [[desktop_widget.setting]]
-  key             = "show_names"
+  key             = "show_name"
   type            = "bool"
-  label_key       = "settings.show_names.label"
-  description_key = "settings.show_names.description"
+  label_key       = "settings.show_name.label"
+  description_key = "settings.show_name.description"
   default         = true
-
-  [[desktop_widget.setting]]
-  key             = "background"
-  type            = "bool"
-  label_key       = "settings.background.label"
-  description_key = "settings.background.description"
-  default         = false

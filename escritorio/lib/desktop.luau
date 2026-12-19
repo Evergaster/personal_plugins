@@ -152,12 +152,12 @@ end
 -- archivos que solo cambian en mayusculas quedan en orden estable).
 function M.sortItems(items)
   table.sort(items, function(a, b)
-    local la = tostring(a.name or ""):lower()
-    local lb = tostring(b.name or ""):lower()
+    local la = tostring(a.label or ""):lower()
+    local lb = tostring(b.label or ""):lower()
     if la ~= lb then
       return la < lb
     end
-    return tostring(a.name or "") < tostring(b.name or "")
+    return tostring(a.label or "") < tostring(b.label or "")
   end)
   return items
 end
@@ -169,6 +169,53 @@ function M.extension(name)
   end
   local ext = name:match("%.([%w]+)$")
   return ext and ext:lower() or ""
+end
+
+-- Resuelve el acceso que pide un bloque de escritorio. Cada bloque lleva su
+-- propio `target`, que puede ser:
+--   * una ruta absoluta (o con ~) al archivo o carpeta,
+--   * el nombre del archivo dentro de la carpeta (Fortnite.desktop, Concat),
+--   * el nombre visible (ATK HUB, Rocket League®),
+--   * un trozo de cualquiera de los dos, siempre que no lo compartan dos.
+-- Devuelve el item encontrado; nil si no hay, y nil, "ambiguo" si hay varios.
+function M.resolveTarget(items, target)
+  if not target or target == "" then
+    return nil
+  end
+  local needle = target
+  if needle:sub(1, 1) == "/" or needle:sub(1, 2) == "~/" then
+    for _, item in ipairs(items) do
+      if item.path == needle then
+        return item
+      end
+    end
+    return nil
+  end
+
+  local lower = needle:lower()
+  for _, item in ipairs(items) do
+    local file = tostring(item.file or ""):lower()
+    local label = tostring(item.label or ""):lower()
+    if file == lower or label == lower then
+      return item
+    end
+  end
+
+  local matches = {}
+  for _, item in ipairs(items) do
+    local file = tostring(item.file or ""):lower()
+    local label = tostring(item.label or ""):lower()
+    if label:find(lower, 1, true) ~= nil or file:find(lower, 1, true) ~= nil then
+      matches[#matches + 1] = item
+    end
+  end
+  if #matches == 1 then
+    return matches[1]
+  end
+  if #matches > 1 then
+    return nil, "ambiguo"
+  end
+  return nil
 end
 
 return M
