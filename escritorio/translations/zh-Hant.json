@@ -5,8 +5,6 @@
   "settings.icon_size.description": "圖示邊長（邏輯像素）。",
   "settings.show_name.label": "顯示名稱",
   "settings.show_name.description": "在圖示下方顯示名稱。",
-  "settings.background.label": "背景",
-  "settings.background.description": "圖示後方的半透明面板。",
   "ui.choose": "請在小工具設定中選擇一個捷徑（「捷徑」欄位）。在此之前，點選任一項目即可開啟：",
   "ui.empty": "桌面資料夾是空的",
   "ui.missing": "找不到桌面資料夾",

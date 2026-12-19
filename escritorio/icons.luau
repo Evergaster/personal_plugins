@@ -18,7 +18,6 @@ local settings = {
   target = tostring(noctalia.getConfig("target") or ""),
   icon = math.max(16, math.floor(tonumber(noctalia.getConfig("icon_size")) or 48)),
   showName = noctalia.getConfig("show_name") ~= false,
-  background = noctalia.getConfig("background") == true,
   lang = noctalia.getSetting("shell.lang") or "",
   onSurface = noctalia.getColor("on_surface") or "#ffffff",
 }
@@ -180,9 +179,11 @@ local function iconNode(item, px)
 end
 
 -- El acceso ya elegido: icono grande y su nombre debajo, todo clicable.
---   * Sin fondo: el icono ocupa todo el bloque (sin relleno ni tarjeta); si hay
---     nombre, se le reserva su linea debajo.
---   * Con fondo: tarjeta translucida con relleno alrededor del icono y el nombre.
+-- El fondo NO se pinta aqui: es el ajuste `background` que Noctalia da a todo
+-- bloque de escritorio (`background_color`, `background_opacity`,
+-- `background_radius`, `background_padding`). Con fondo, el anfitrion pone la
+-- tarjeta y su relleno alrededor; sin fondo no hay relleno: el icono ocupa todo
+-- el bloque y, si hay nombre, se le reserva su linea debajo.
 local function singleView(item)
   local children = { iconNode(item, settings.icon) }
   if settings.showName then
@@ -198,26 +199,16 @@ local function singleView(item)
     })
   end
 
-  local props = {
+  return ui.column({
     key = "single",
     align = "center",
     gap = settings.showName and 2 or 0,
+    padding = 0,
+    radius = 0,
     onClick = function()
       launch(item)
     end,
-  }
-
-  if settings.background then
-    props.padding = 10
-    props.radius = 18
-    props.fill = "surface/0.55"
-    props.width = settings.icon + 44
-  else
-    props.padding = 0
-    props.radius = 0
-  end
-
-  return ui.column(props, children)
+  }, children)
 end
 
 local function messageView(text)
@@ -287,8 +278,7 @@ local function refresh()
   end
 
   local sig = table.concat({
-    dir, settings.target, tostring(settings.icon), tostring(settings.showName),
-    tostring(settings.background), signature,
+    dir, settings.target, tostring(settings.icon), tostring(settings.showName), signature,
   }, "|")
   if sig == lastSignature then
     return

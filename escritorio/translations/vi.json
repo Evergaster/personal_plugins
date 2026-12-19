@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Cạnh biểu tượng theo pixel logic.",
   "settings.show_name.label": "Hiện tên",
   "settings.show_name.description": "Vẽ tên bên dưới biểu tượng.",
-  "settings.background.label": "Nền",
-  "settings.background.description": "Bảng trong mờ phía sau biểu tượng.",
   "ui.choose": "Chọn một lối tắt trong phần cài đặt của tiện ích (mục Lối tắt). Trong lúc đó, bấm vào bất kỳ mục nào để mở:",
   "ui.empty": "Thư mục Màn hình nền trống",
   "ui.missing": "Không tìm thấy thư mục Màn hình nền",

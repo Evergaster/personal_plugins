@@ -67,6 +67,17 @@ Propios del bloque, en el inspector del widget de escritorio:
 | Clave | Defecto | Descripcion |
 | --- | --- | --- |
 | `target` | vacio | Acceso: nombre del archivo o carpeta, nombre visible, ruta, o un trozo unico. Vacio = lista los accesos disponibles. |
-| `icon_size` | 48 | Lado del icono en pixeles logicos (16 a 256), con o sin fondo. |
+| `icon_size` | 48 | Lado del icono en pixeles logicos (16 a 256). |
 | `show_name` | `true` | Pinta el nombre debajo del icono. Apagado, el icono se queda solo. |
-| `background` | `false` | Tarjeta translucida detras del icono. Apagada, el icono ocupa todo el bloque (sin relleno) y solo se le reserva la linea del nombre si `show_name` esta encendido. |
+
+### Fondo
+
+El fondo no es un ajuste del plugin: es el **`background`** que Noctalia da a
+todos los bloques de escritorio, en el mismo inspector del widget, junto con
+`background_color`, `background_opacity`, `background_radius` y
+`background_padding`.
+
+- **Con fondo** (por defecto): tarjeta con su relleno alrededor del icono y el nombre.
+- **Sin fondo**: no hay relleno; el bloque se ajusta al icono (mas la linea del
+  nombre si `show_name` esta encendido). Si le fijas tamano al bloque
+  (`box_width`/`box_height` > 0), Noctalia escala el contenido para llenarlo.

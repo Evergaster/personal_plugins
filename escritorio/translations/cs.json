@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Strana ikony v logických pixelech.",
   "settings.show_name.label": "Zobrazit název",
   "settings.show_name.description": "Kreslí název pod ikonou.",
-  "settings.background.label": "Pozadí",
-  "settings.background.description": "Průsvitný panel za ikonou.",
   "ui.choose": "Vyberte zástupce v nastavení widgetu (pole Zástupce). Zatím kliknutím na libovolnou položku ji spustíte:",
   "ui.empty": "Složka Plocha je prázdná",
   "ui.missing": "Složka Plocha nebyla nalezena",

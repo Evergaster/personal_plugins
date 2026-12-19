@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Latura pictogramei în pixeli logici.",
   "settings.show_name.label": "Afișează numele",
   "settings.show_name.description": "Desenează numele sub pictogramă.",
-  "settings.background.label": "Fundal",
-  "settings.background.description": "Panou translucid în spatele pictogramei.",
   "ui.choose": "Alege o scurtătură din setările widgetului (câmpul Scurtătură). Între timp, dă clic pe orice element pentru a-l lansa:",
   "ui.empty": "Dosarul Desktop este gol",
   "ui.missing": "Dosarul Desktop nu a fost găsit",

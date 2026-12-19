@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Lado da icona en píxeles lóxicos.",
   "settings.show_name.label": "Mostrar nome",
   "settings.show_name.description": "Debuxa o nome debaixo da icona.",
-  "settings.background.label": "Fondo",
-  "settings.background.description": "Panel translúcido detrás da icona.",
   "ui.choose": "Escolle un atallo nos axustes do widget (campo Atallo). Mentres tanto, preme en calquera entrada para abrila:",
   "ui.empty": "O cartafol Escritorio está baleiro",
   "ui.missing": "Non se atopou o cartafol Escritorio",

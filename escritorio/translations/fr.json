@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Côté de l'icône en pixels logiques.",
   "settings.show_name.label": "Afficher le nom",
   "settings.show_name.description": "Affiche le nom sous l'icône.",
-  "settings.background.label": "Fond",
-  "settings.background.description": "Panneau translucide derrière l'icône.",
   "ui.choose": "Choisissez un raccourci dans les réglages du widget (champ Raccourci). En attendant, cliquez sur une entrée pour la lancer :",
   "ui.empty": "Le dossier Bureau est vide",
   "ui.missing": "Dossier Bureau introuvable",

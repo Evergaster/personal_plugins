@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Simgenin mantıksal piksel cinsinden kenarı.",
   "settings.show_name.label": "Adı göster",
   "settings.show_name.description": "Adı simgenin altına yazar.",
-  "settings.background.label": "Arka plan",
-  "settings.background.description": "Simgenin arkasında yarı saydam panel.",
   "ui.choose": "Araç takımı ayarlarından bir kısayol seçin (Kısayol alanı). O zamana kadar herhangi bir öğeye tıklamak onu açar:",
   "ui.empty": "Masaüstü klasörü boş",
   "ui.missing": "Masaüstü klasörü bulunamadı",

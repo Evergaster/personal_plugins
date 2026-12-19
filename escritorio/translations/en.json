@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Icon side in logical pixels.",
   "settings.show_name.label": "Show name",
   "settings.show_name.description": "Draw the name under the icon.",
-  "settings.background.label": "Background",
-  "settings.background.description": "Translucent panel behind the icon.",
   "ui.choose": "Pick a shortcut in the widget settings (Shortcut field). Meanwhile, click any entry to launch it:",
   "ui.empty": "The Desktop folder is empty",
   "ui.missing": "Desktop folder not found",

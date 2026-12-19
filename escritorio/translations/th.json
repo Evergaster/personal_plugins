@@ -5,8 +5,6 @@
   "settings.icon_size.description": "ความยาวด้านของไอคอนเป็นพิกเซลเชิงตรรกะ",
   "settings.show_name.label": "แสดงชื่อ",
   "settings.show_name.description": "วาดชื่อไว้ใต้ไอคอน",
-  "settings.background.label": "พื้นหลัง",
-  "settings.background.description": "แผงโปร่งแสงด้านหลังไอคอน",
   "ui.choose": "เลือกทางลัดในการตั้งค่าวิดเจ็ต (ช่อง ทางลัด) ระหว่างนี้คลิกรายการใดก็ได้เพื่อเปิด:",
   "ui.empty": "โฟลเดอร์เดสก์ท็อปว่างเปล่า",
   "ui.missing": "ไม่พบโฟลเดอร์เดสก์ท็อป",

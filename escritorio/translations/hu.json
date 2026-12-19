@@ -5,8 +5,6 @@
   "settings.icon_size.description": "Az ikon oldalhossza logikai képpontban.",
   "settings.show_name.label": "Név megjelenítése",
   "settings.show_name.description": "A nevet az ikon alá rajzolja.",
-  "settings.background.label": "Háttér",
-  "settings.background.description": "Áttetsző panel az ikon mögött.",
   "ui.choose": "Válassz parancsikont a widget beállításaiban (Parancsikon mező). Addig bármelyik elemre kattintva elindítod:",
   "ui.empty": "Az Asztal mappa üres",
   "ui.missing": "Az Asztal mappa nem található",
