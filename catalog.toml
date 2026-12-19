@@ -103,13 +103,13 @@ tags         = ["desktop", "indicator", "bluetooth"]
 dependencies = ["upower", "bluez"]
 
 [[plugin]]
-id           = "evergaster/desktop-shortcuts"
-name         = "Desktop Shortcuts"
-version      = "1.0.1"
+id           = "evergaster/pinboard"
+name         = "Pinboard"
+version      = "1.0.2"
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"
-description  = "Desktop shortcut blocks: one widget per icon, read from your Desktop folder and launched on click."
+description  = "Pin shortcuts to your desktop: one block per icon from your Desktop folder, launched on click."
 deprecated   = false
 plugin_api   = 63
 tags         = ["desktop", "utility"]

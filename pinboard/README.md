@@ -1,15 +1,16 @@
-# Desktop Shortcuts
+# Pinboard
 
-Desktop shortcut blocks for Noctalia: one block per shortcut. Each block draws
-an entry that already lives in your Desktop folder (a `.desktop` launcher, a
-folder or a plain file) and launches it on click. Blocks are added from the
-desktop widget editor like any other widget and placed independently.
+Desktop shortcut blocks for Noctalia: one block per shortcut, pinned wherever
+you like on the desktop. Each block draws an entry that already lives in your
+Desktop folder (a `.desktop` launcher, a folder or a plain file) and launches it
+on click. Blocks are added from the desktop widget editor like any other widget
+and placed independently.
 
 ## Plugin
 
 | Field | Value |
 | --- | --- |
-| ID | `evergaster/desktop-shortcuts` |
+| ID | `evergaster/pinboard` |
 | Entries | Desktop widget: `icons` |
 
 ## Requirements
@@ -20,9 +21,9 @@ commands come from the user's own `.desktop` files, which they manage.
 ## Usage
 
 1. Enable the plugin in **Settings -> Plugins**.
-2. Add one block per shortcut you want: **Desktop widgets -> Add widget -> Desktop
-   Shortcuts** (type `evergaster/desktop-shortcuts:icons`). Move and resize each
-   block in the desktop widget editor.
+2. Add one block per shortcut you want: **Desktop widgets -> Add widget ->
+   Pinboard** (type `evergaster/pinboard:icons`). Move and resize each block in
+   the desktop widget editor.
 3. Open the block's settings and set **Shortcut** to the entry it should show:
    the file or folder name in the Desktop folder (`Fortnite.desktop`, `Concat`),
    its visible name (`ATK HUB`, `Rocket League`), a full path, or a unique
