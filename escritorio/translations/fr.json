@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Raccourci",
-  "settings.target.description": "Nom du fichier ou du dossier de votre Bureau (Fortnite.desktop, Concat), son nom visible (ATK HUB, Rocket League) ou un chemin complet. Laissé vide, le bloc liste ce qui est disponible.",
-  "settings.icon_size.label": "Taille de l'icône",
-  "settings.icon_size.description": "Côté de l'icône en pixels logiques.",
-  "settings.show_name.label": "Afficher le nom",
-  "settings.show_name.description": "Affiche le nom sous l'icône.",
-  "ui.choose": "Choisissez un raccourci dans les réglages du widget (champ Raccourci). En attendant, cliquez sur une entrée pour la lancer :",
-  "ui.empty": "Le dossier Bureau est vide",
-  "ui.missing": "Dossier Bureau introuvable",
-  "ui.not_found": "Rien sur votre Bureau ne s'appelle {target}",
-  "ui.ambiguous": "Plusieurs entrées du Bureau correspondent à {target} : saisissez le nom du fichier",
-  "ui.error.title": "Impossible de lancer"
+  "settings": {
+    "target": {
+      "label": "Raccourci",
+      "description": "Nom du fichier ou du dossier de votre Bureau (Fortnite.desktop, Concat), son nom visible (ATK HUB, Rocket League) ou un chemin complet. Laissé vide, le bloc liste ce qui est disponible."
+    },
+    "icon_size": {
+      "label": "Taille de l'icône",
+      "description": "Côté de l'icône en pixels logiques."
+    },
+    "show_name": {
+      "label": "Afficher le nom",
+      "description": "Affiche le nom sous l'icône."
+    }
+  },
+  "ui": {
+    "choose": "Choisissez un raccourci dans les réglages du widget (champ Raccourci). En attendant, cliquez sur une entrée pour la lancer :",
+    "empty": "Le dossier Bureau est vide",
+    "missing": "Dossier Bureau introuvable",
+    "not_found": "Rien sur votre Bureau ne s'appelle {target}",
+    "ambiguous": "Plusieurs entrées du Bureau correspondent à {target} : saisissez le nom du fichier",
+    "error": {
+      "title": "Impossible de lancer"
+    }
+  }
 }

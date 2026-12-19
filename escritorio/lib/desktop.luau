@@ -1,20 +1,20 @@
 --!nonstrict
--- desktop.luau — lectura pura de la carpeta Escritorio: user-dirs, entradas
--- .desktop y armado del comando de lanzamiento.
--- `noctalia` y `ui` no se tocan aqui: el modulo se carga (y se prueba) sin
--- Noctalia.
+-- desktop.luau — pure reading of the Desktop folder: user-dirs, .desktop
+-- entries, launch command assembly and target resolution.
+-- `noctalia` and `ui` are never touched here: the module loads (and is tested)
+-- without Noctalia.
 
 local M = {}
 
--- Codigos de campo de Exec (especificacion Desktop Entry): %f %F %u %U %d %D
--- %n %N %i %c %k %v %m se sustituyen por nada; %% es un % literal.
+-- Exec field codes (Desktop Entry specification): %f %F %u %U %d %D %n %N %i
+-- %c %k %v %m are replaced by nothing; %% is a literal %.
 local FIELD_CODES = {
   f = true, F = true, u = true, U = true, d = true, D = true,
   n = true, N = true, i = true, c = true, k = true, v = true, m = true,
 }
 
 -- "XDG_DESKTOP_DIR=\"$HOME/Escritorio\"" -> "~/Escritorio".
--- Noctalia expande `~` en sus rutas, pero no `$HOME`.
+-- Noctalia expands `~` in its paths, but not `$HOME`.
 function M.parseUserDirs(text)
   if not text then
     return nil
@@ -31,9 +31,9 @@ function M.parseUserDirs(text)
   return nil
 end
 
--- Nombres candidatos para `Name[...]` de un codigo de idioma de Noctalia:
--- `es`, `es_MX`, `es-MX` y el idioma base (`pt-BR` -> `pt`). Los .desktop
--- usan guion bajo (`Name[pt_BR]`) y Noctalia guion (`pt-BR`).
+-- Candidate `Name[...]` keys for a Noctalia language code: `es`, `es_MX`,
+-- `es-MX` and the base language (`pt-BR` -> `pt`). .desktop files use
+-- underscores (`Name[pt_BR]`) while Noctalia uses hyphens (`pt-BR`).
 local function nameCandidates(lang)
   local out = {}
   local function add(value)
@@ -53,7 +53,7 @@ local function nameCandidates(lang)
   return out
 end
 
--- Nombre localizado: primer candidato que exista y, si no, el `Name` base.
+-- Localized name: first candidate present, otherwise the base `Name`.
 local function pickName(localized, fallback, lang)
   if lang and lang ~= "" then
     for _, candidate in ipairs(nameCandidates(lang)) do
@@ -65,8 +65,8 @@ local function pickName(localized, fallback, lang)
   return fallback
 end
 
--- Devuelve la tabla de la seccion [Desktop Entry], o nil si el archivo no
--- tiene ninguna. Solo lee la primera seccion Desktop Entry.
+-- Returns the table of the [Desktop Entry] section, or nil when the file has
+-- none. Only the first Desktop Entry section is read.
 function M.parseDesktopEntry(content, lang)
   if not content then
     return nil
@@ -137,10 +137,10 @@ function M.stripFieldCodes(exec)
     elseif FIELD_CODES[code] then
       return ""
     end
-    -- Un % desconocido se deja tal cual.
+    -- An unknown % is left as is.
     return "%" .. code
   end)
-  out = out:gsub("@@[%w_]*%s*@@", "") -- restos de flatpak (@@u @@)
+  out = out:gsub("@@[%w_]*%s*@@", "") -- flatpak leftovers (@@u @@)
   out = out:gsub("%s+$", "")
   out = out:gsub("^%s+", "")
   return out
@@ -150,8 +150,8 @@ function M.shellQuote(value)
   return "'" .. value:gsub("'", "'\\''") .. "'"
 end
 
--- Linea que se pasa a `sh -c`: el Exec sin codigos y, si la entrada declara
--- Path, un cd previo.
+-- Line passed to `sh -c`: the Exec without field codes and, when the entry
+-- declares Path, a preceding cd.
 function M.launchCommand(entry)
   if not entry then
     return nil
@@ -166,9 +166,7 @@ function M.launchCommand(entry)
   return cmd
 end
 
--- Alfabetico sin distinguir mayusculas; el desempate por nombre exacto lo
--- hace el propio table.sort solo si el comparador lo pide (aqui no: dos
--- archivos que solo cambian en mayusculas quedan en orden estable).
+-- Alphabetical, case-insensitive.
 function M.sortItems(items)
   table.sort(items, function(a, b)
     local la = tostring(a.label or ""):lower()
@@ -181,7 +179,7 @@ function M.sortItems(items)
   return items
 end
 
--- Separar "archivo.txt" en nombre y extension (para elegir icono de respaldo).
+-- Split "file.txt" into name and extension (to pick a fallback icon).
 function M.extension(name)
   if not name then
     return ""
@@ -190,13 +188,14 @@ function M.extension(name)
   return ext and ext:lower() or ""
 end
 
--- Resuelve el acceso que pide un bloque de escritorio. Cada bloque lleva su
--- propio `target`, que puede ser:
---   * una ruta absoluta (o con ~) al archivo o carpeta,
---   * el nombre del archivo dentro de la carpeta (Fortnite.desktop, Concat),
---   * el nombre visible (ATK HUB, Rocket League®),
---   * un trozo de cualquiera de los dos, siempre que no lo compartan dos.
--- Devuelve el item encontrado; nil si no hay, y nil, "ambiguo" si hay varios.
+-- Resolves the entry a desktop block asks for. Each block carries its own
+-- `target`, which can be:
+--   * an absolute path (or one starting with ~) to the file or folder,
+--   * the file name inside the folder (Fortnite.desktop, Concat),
+--   * the visible name (ATK HUB, Rocket League®),
+--   * a fragment of either, as long as two entries do not share it.
+-- Returns the item found; nil when there is none, and nil, "ambiguous" when
+-- several match.
 function M.resolveTarget(items, target)
   if not target or target == "" then
     return nil
@@ -232,7 +231,7 @@ function M.resolveTarget(items, target)
     return matches[1]
   end
   if #matches > 1 then
-    return nil, "ambiguo"
+    return nil, "ambiguous"
   end
   return nil
 end

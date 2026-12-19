@@ -1,83 +1,85 @@
 # Acceso Directo
 
-Accesos directos en el escritorio para Noctalia: **un bloque por acceso**. Cada
-bloque pinta un icono de lo que ya hay en tu carpeta Escritorio y lo abre al
-clic; se anaden desde el editor de escritorio como cualquier widget y se
-colocan por separado. No crea ni modifica archivos: solo lee la carpeta.
+Desktop shortcut blocks for Noctalia: one block per shortcut. Each block draws
+an entry that already lives in your Desktop folder (a `.desktop` launcher, a
+folder or a plain file) and launches it on click. Blocks are added from the
+desktop widget editor like any other widget and placed independently.
 
-## Que pinta
+## Plugin
 
-El ajuste **Acceso** de cada bloque elige a que entrada de la carpeta apunta:
+| Field | Value |
+| --- | --- |
+| ID | `evergaster/escritorio` |
+| Entries | Desktop widget: `icons` |
 
-- **Entradas `.desktop`** de tipo `Application`: su `Name` (localizado segun el
-  idioma de Noctalia: `Name[es]`), su `Icon` y su `Exec`, respetando
-  `Terminal=true` y `Path=`. Las que traen `Hidden=true` o `NoDisplay=true` se
-  omiten.
-- **Entradas `.desktop`** de tipo `Link`: su `URL`.
-- **Carpetas**: icono de carpeta, se abren con `xdg-open`.
-- **Archivos sueltos**: icono por extension, se abren con `xdg-open`.
-- Los archivos y carpetas ocultos (`.` al inicio) no se muestran.
+## Requirements
 
-Se acepta el nombre del archivo (`Fortnite.desktop`, `Concat`), el nombre
-visible (`ATK HUB`, `Rocket League`), una ruta completa, o un trozo de
-cualquiera de los dos si solo lo comparte una entrada.
+`xdg-utils` (`xdg-open`) on `PATH`, used to open folders and plain files. Entry
+commands come from the user's own `.desktop` files, which they manage.
 
-**Sin elegir acceso** (Acceso vacio) el bloque muestra la lista de lo que hay en
-la carpeta: cada fila abre su acceso y la lista sirve de guia para copiar el
-nombre al ajuste. Si el nombre no existe o es ambiguo, lo dice en el propio
-bloque.
+## Usage
 
-La carpeta sale de `XDG_DESKTOP_DIR` en `~/.config/user-dirs.dirs`; si no esta,
-usa `~/Escritorio`. La lista se refresca sola cada 3 segundos: si anades o
-borras algo en la carpeta, se ve sin tocar nada.
+1. Enable the plugin in **Settings -> Plugins**.
+2. Add one block per shortcut you want: **Desktop widgets -> Add widget -> Acceso
+   Directo** (type `evergaster/escritorio:icons`). Move and resize each block in
+   the desktop widget editor.
+3. Open the block's settings and set **Acceso** to the entry it should show:
+   the file or folder name in the Desktop folder (`Fortnite.desktop`, `Concat`),
+   its visible name (`ATK HUB`, `Rocket League`), a full path, or a unique
+   fragment of either (`rocket`).
+4. Click the block to launch the shortcut.
 
-## Idiomas
+With **Acceso** empty the block lists what the Desktop folder holds: every row
+launches its entry, and the list doubles as a reference for the setting. When
+the value matches nothing, or several entries, the block says so instead of
+launching something.
 
-Los textos del bloque (ajustes, lista, avisos) siguen el idioma de Noctalia:
-**Settings -> Shell -> Language** o `shell.lang` en `config.toml`
-(`noctalia msg config-set shell.lang '"ja"'`). Noctalia carga `en.json` y encima
-`translations/<codigo>.json`; lo que falte cae al ingles.
+The Desktop folder comes from `XDG_DESKTOP_DIR` in `~/.config/user-dirs.dirs`,
+falling back to `~/Escritorio`. The list refreshes every 3 seconds, so new or
+removed entries show up without touching anything.
 
-Traen archivo propio: `ar`, `ca`, `cs`, `de`, `en`, `es`, `fr`, `gl-ES`, `he`,
-`hu`, `it`, `ja`, `ko`, `nl`, `nn`, `pl`, `pt-BR`, `ro`, `ru`, `sv`, `th`, `tr`,
-`uk-UA`, `vi`, `zh-Hans`, `zh-Hant`. Los codigos `be`, `be-Latn`, `ku` y
-`en-GB` caen al ingles.
+Entries are drawn from what the folder already contains:
 
-El mismo `shell.lang` elige el `Name[...]` localizado de los `.desktop`
-(`Name[es_MX]`, `Name[pt_BR]`, `Name[es]`...).
+- `.desktop` of type `Application`: its `Name` (localized `Name[<lang>]`
+  following Noctalia's language), its `Icon` and its `Exec`. `Terminal=true`
+  sends the command to Noctalia's terminal and `Path=` is entered first.
+  Entries with `Hidden=true` or `NoDisplay=true` are skipped.
+- `.desktop` of type `Link`: its `URL`, opened with `xdg-open`.
+- Folders: folder icon, opened with `xdg-open`.
+- Plain files: icon by extension, opened with `xdg-open`.
 
-## Requisitos
+Dotfiles and dotfolders are ignored.
 
-Ninguno.
+## Settings
 
-## Instalacion
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `target` | `string` | empty | Entry to show: file or folder name in the Desktop folder, visible name, full path, or a unique fragment of either. Empty lists the available entries. |
+| `icon_size` | `int` | `48` | Icon side in logical pixels (16 to 256). Applies with or without the background card. |
+| `show_name` | `bool` | `true` | Draw the name under the icon. Turned off, the block shows the icon alone. |
 
-1. Copia la carpeta `escritorio/` a tu directorio de plugins, o anade este repo
-   como fuente en **Settings -> Plugins -> Add source**.
-2. Activa el plugin `evergaster/escritorio`.
-3. Anade un bloque por cada acceso que quieras: **Desktop widgets -> Add widget**,
-   tipo `evergaster/escritorio:icons`. Colocalo y dale tamano en el editor.
-4. En los ajustes del bloque escribe en **Acceso** el nombre de su entrada
-   (`Fortnite.desktop`, `Concat`, `ATK HUB`...).
+### Background card
 
-## Ajustes
+The card is not a plugin setting: every desktop widget gets Noctalia's own
+`background` switch in the same widget inspector, together with
+`background_color`, `background_opacity`, `background_radius` and
+`background_padding`. With the card on, the host draws the card and its padding
+around the icon and name. With it off there is no padding: the block shrinks to
+the icon (plus the name line when `show_name` is on), and if the block has a
+fixed box size the host scales the content to fill it.
 
-Propios del bloque, en el inspector del widget de escritorio:
+## Notes
 
-| Clave | Defecto | Descripcion |
-| --- | --- | --- |
-| `target` | vacio | Acceso: nombre del archivo o carpeta, nombre visible, ruta, o un trozo unico. Vacio = lista los accesos disponibles. |
-| `icon_size` | 48 | Lado del icono en pixeles logicos (16 a 256). |
-| `show_name` | `true` | Pinta el nombre debajo del icono. Apagado, el icono se queda solo. |
-
-### Fondo
-
-El fondo no es un ajuste del plugin: es el **`background`** que Noctalia da a
-todos los bloques de escritorio, en el mismo inspector del widget, junto con
-`background_color`, `background_opacity`, `background_radius` y
-`background_padding`.
-
-- **Con fondo** (por defecto): tarjeta con su relleno alrededor del icono y el nombre.
-- **Sin fondo**: no hay relleno; el bloque se ajusta al icono (mas la linea del
-  nombre si `show_name` esta encendido). Si le fijas tamano al bloque
-  (`box_width`/`box_height` > 0), Noctalia escala el contenido para llenarlo.
+- **Read-only.** The plugin lists and reads the Desktop folder; it never
+  creates, edits or deletes files.
+- **Processes spawned.** Launching a `.desktop` `Application` runs its own
+  `Exec` line through `/bin/sh -c` (or in Noctalia's terminal when
+  `Terminal=true`, after a `cd` into `Path=` when present). `.desktop` `Link`
+  entries, folders and plain files go through `xdg-open <path-or-url>`. Nothing
+  is spawned for a `target` that matches nothing.
+- **Files read.** `~/.config/user-dirs.dirs`, the entries of the Desktop folder
+  and the `.desktop` files among them.
+- No network access, no IPC events and no background service.
+- On-screen text (settings labels, list hint, messages) follows Noctalia's
+  language through `translations/`.
+- Tested with Noctalia 5.8.0 on Umbriel.

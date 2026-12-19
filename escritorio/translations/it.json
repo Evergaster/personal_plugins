@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Scorciatoia",
-  "settings.target.description": "Nome del file o della cartella nella tua Scrivania (Fortnite.desktop, Concat), il nome visibile (ATK HUB, Rocket League) o un percorso completo. Lasciato vuoto, il blocco elenca ciò che è disponibile.",
-  "settings.icon_size.label": "Dimensione icona",
-  "settings.icon_size.description": "Lato dell'icona in pixel logici.",
-  "settings.show_name.label": "Mostra nome",
-  "settings.show_name.description": "Disegna il nome sotto l'icona.",
-  "ui.choose": "Scegli una scorciatoia nelle impostazioni del widget (campo Scorciatoia). Nel frattempo, fai clic su una voce per avviarla:",
-  "ui.empty": "La cartella Scrivania è vuota",
-  "ui.missing": "Cartella Scrivania non trovata",
-  "ui.not_found": "Nella tua Scrivania non c'è nulla chiamato {target}",
-  "ui.ambiguous": "Diverse voci della Scrivania corrispondono a {target}: digita il nome del file",
-  "ui.error.title": "Avvio non riuscito"
+  "settings": {
+    "target": {
+      "label": "Scorciatoia",
+      "description": "Nome del file o della cartella nella tua Scrivania (Fortnite.desktop, Concat), il nome visibile (ATK HUB, Rocket League) o un percorso completo. Lasciato vuoto, il blocco elenca ciò che è disponibile."
+    },
+    "icon_size": {
+      "label": "Dimensione icona",
+      "description": "Lato dell'icona in pixel logici."
+    },
+    "show_name": {
+      "label": "Mostra nome",
+      "description": "Disegna il nome sotto l'icona."
+    }
+  },
+  "ui": {
+    "choose": "Scegli una scorciatoia nelle impostazioni del widget (campo Scorciatoia). Nel frattempo, fai clic su una voce per avviarla:",
+    "empty": "La cartella Scrivania è vuota",
+    "missing": "Cartella Scrivania non trovata",
+    "not_found": "Nella tua Scrivania non c'è nulla chiamato {target}",
+    "ambiguous": "Diverse voci della Scrivania corrispondono a {target}: digita il nome del file",
+    "error": {
+      "title": "Avvio non riuscito"
+    }
+  }
 }

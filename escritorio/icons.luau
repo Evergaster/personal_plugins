@@ -1,16 +1,16 @@
 --!nonstrict
--- icons.luau — bloque de escritorio: un acceso directo de ~/Escritorio.
+-- icons.luau — desktop widget: one shortcut from the user's Desktop folder.
 --
--- Cada instancia del bloque pinta UN acceso de la carpeta (XDG_DESKTOP_DIR, con
--- ~/Escritorio de respaldo) y lo lanza al clic:
---   * .desktop de tipo Application -> su Exec (lo manda al terminal si Terminal=true)
---   * .desktop de tipo Link        -> su URL con xdg-open
---   * carpeta                      -> xdg-open
---   * archivo suelto               -> xdg-open
--- El acceso lo elige el ajuste `target` de la instancia. Vacio = el bloque
--- lista los accesos disponibles (se pueden lanzar desde ahi) y invita a fijar
--- uno en los ajustes del widget.
--- No crea ni modifica nada en la carpeta: solo la lee.
+-- Each instance of the widget draws ONE entry of the folder (XDG_DESKTOP_DIR,
+-- with ~/Escritorio as fallback) and launches it on click:
+--   * .desktop of type Application -> its Exec (sent to the terminal if Terminal=true)
+--   * .desktop of type Link        -> its URL through xdg-open
+--   * folder                       -> xdg-open
+--   * plain file                   -> xdg-open
+-- The entry is picked by the instance's `target` setting. Empty = the block
+-- lists the available entries (every row launches its entry) and invites the
+-- user to pin one in the widget settings.
+-- Nothing in the folder is created or modified: it is only read.
 
 local desktop = require("./lib/desktop.luau")
 
@@ -25,7 +25,7 @@ local settings = {
 local REFRESH_MS = 3000
 local FALLBACK_DIR = "~/Escritorio"
 
--- Nombre de icono de tema para archivos sueltos sin .desktop.
+-- Theme icon name for plain files without a .desktop entry.
 local EXT_ICONS = {
   txt = "text-x-generic", md = "text-markdown", pdf = "application-pdf",
   png = "image-x-generic", jpg = "image-x-generic", jpeg = "image-x-generic",
@@ -54,7 +54,7 @@ local function desktopDir()
   return dir
 end
 
--- El cache evita resolver el icono (que recorre el tema en disco) en cada refresco.
+-- The cache avoids resolving an icon (which walks the theme on disk) on every refresh.
 local function resolveIcon(iconName, px)
   if not iconName or iconName == "" then
     return nil
@@ -80,11 +80,11 @@ local function readItems(dir)
   local signature = { dir }
 
   for _, name in ipairs(names) do
-    if name:sub(1, 1) ~= "." then -- ocultos fuera
+    if name:sub(1, 1) ~= "." then -- dotfiles stay hidden
       local full = dir:gsub("/+$", "") .. "/" .. name
-      -- Una carpeta se reconoce porque listDir la abre; readFile sobre un
-      -- directorio no es de fiar (devuelve cadena vacia en algunos casos y
-      -- la carpeta acababa pintada como archivo).
+      -- A folder is recognised because listDir opens it; readFile on a
+      -- directory is not reliable (it returns an empty string in some cases
+      -- and the folder ended up drawn as a plain file).
       local isDir = noctalia.listDir(full) ~= nil
       local content = nil
       if not isDir then
@@ -178,12 +178,13 @@ local function iconNode(item, px)
   })
 end
 
--- El acceso ya elegido: icono grande y su nombre debajo, todo clicable.
--- El fondo NO se pinta aqui: es el ajuste `background` que Noctalia da a todo
--- bloque de escritorio (`background_color`, `background_opacity`,
--- `background_radius`, `background_padding`). Con fondo, el anfitrion pone la
--- tarjeta y su relleno alrededor; sin fondo no hay relleno: el icono ocupa todo
--- el bloque y, si hay nombre, se le reserva su linea debajo.
+-- The picked entry: big icon with its name underneath, all clickable.
+-- The background is NOT painted here: it is the `background` setting Noctalia
+-- gives every desktop widget (`background_color`, `background_opacity`,
+-- `background_radius`, `background_padding`). With the card on, the host draws
+-- the card and its padding around the content; with it off there is no
+-- padding: the icon fills the block and, when the name is on, its line is
+-- reserved underneath.
 local function singleView(item)
   local children = { iconNode(item, settings.icon) }
   if settings.showName then
@@ -225,8 +226,8 @@ local function messageView(text)
   })
 end
 
--- Sin acceso elegido: la lista de lo que hay en la carpeta. Cada fila lanza su
--- acceso; para fijar uno se escribe su nombre en el ajuste `target` del widget.
+-- No entry picked yet: the list of what the folder holds. Every row launches
+-- its entry; to pin one, type its name in the widget's `target` setting.
 local function listView(items)
   local children = {
     ui.label({
@@ -268,7 +269,7 @@ local function refresh()
   local dir = desktopDir()
   local items, signature = readItems(dir)
   if items == nil then
-    -- La carpeta no existe (todavia): se dice una vez y se vuelve a probar.
+    -- The folder does not exist (yet): say so once and keep retrying.
     local sig = "missing:" .. dir
     if lastSignature ~= sig then
       lastSignature = sig
@@ -296,7 +297,7 @@ local function refresh()
 
   local item, why = desktop.resolveTarget(items, settings.target)
   if item == nil then
-    local key = why == "ambiguo" and "ui.ambiguous" or "ui.not_found"
+    local key = why == "ambiguous" and "ui.ambiguous" or "ui.not_found"
     desktopWidget.render(messageView(tr(key, { target = settings.target })))
     return
   end

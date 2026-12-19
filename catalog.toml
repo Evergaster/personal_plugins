@@ -105,13 +105,13 @@ dependencies = ["upower", "bluez"]
 [[plugin]]
 id           = "evergaster/escritorio"
 name         = "Acceso Directo"
-version      = "0.3.0"
+version      = "1.0.0"
 author       = "evergaster"
 license      = "MIT"
 icon         = "apps"
-description  = "Acceso directo de escritorio: un bloque por icono, que pinta y abre lo que hay en tu carpeta Escritorio."
+description  = "Desktop shortcut blocks: one widget per icon, read from your Desktop folder and launched on click."
 deprecated   = false
-plugin_api   = 51
-tags         = ["desktop", "utility", "launcher"]
-dependencies = []
+plugin_api   = 63
+tags         = ["desktop", "utility"]
+dependencies = ["xdg-utils"]
 

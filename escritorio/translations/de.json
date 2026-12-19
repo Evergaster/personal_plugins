@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Verknüpfung",
-  "settings.target.description": "Datei- oder Ordnername in deinem Desktop-Ordner (Fortnite.desktop, Concat), sein sichtbarer Name (ATK HUB, Rocket League) oder ein vollständiger Pfad. Leer gelassen listet der Block die verfügbaren Einträge.",
-  "settings.icon_size.label": "Symbolgröße",
-  "settings.icon_size.description": "Seitenlänge des Symbols in logischen Pixeln.",
-  "settings.show_name.label": "Namen anzeigen",
-  "settings.show_name.description": "Zeichnet den Namen unter dem Symbol.",
-  "ui.choose": "Wähle eine Verknüpfung in den Widget-Einstellungen (Feld Verknüpfung). Bis dahin öffnet ein Klick auf einen Eintrag ihn:",
-  "ui.empty": "Der Desktop-Ordner ist leer",
-  "ui.missing": "Desktop-Ordner nicht gefunden",
-  "ui.not_found": "In deinem Desktop-Ordner heißt nichts {target}",
-  "ui.ambiguous": "Mehrere Einträge im Desktop-Ordner passen zu {target}: gib den Dateinamen ein",
-  "ui.error.title": "Konnte nicht starten"
+  "settings": {
+    "target": {
+      "label": "Verknüpfung",
+      "description": "Datei- oder Ordnername in deinem Desktop-Ordner (Fortnite.desktop, Concat), sein sichtbarer Name (ATK HUB, Rocket League) oder ein vollständiger Pfad. Leer gelassen listet der Block die verfügbaren Einträge."
+    },
+    "icon_size": {
+      "label": "Symbolgröße",
+      "description": "Seitenlänge des Symbols in logischen Pixeln."
+    },
+    "show_name": {
+      "label": "Namen anzeigen",
+      "description": "Zeichnet den Namen unter dem Symbol."
+    }
+  },
+  "ui": {
+    "choose": "Wähle eine Verknüpfung in den Widget-Einstellungen (Feld Verknüpfung). Bis dahin öffnet ein Klick auf einen Eintrag ihn:",
+    "empty": "Der Desktop-Ordner ist leer",
+    "missing": "Desktop-Ordner nicht gefunden",
+    "not_found": "In deinem Desktop-Ordner heißt nichts {target}",
+    "ambiguous": "Mehrere Einträge im Desktop-Ordner passen zu {target}: gib den Dateinamen ein",
+    "error": {
+      "title": "Konnte nicht starten"
+    }
+  }
 }

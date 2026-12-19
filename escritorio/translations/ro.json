@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Scurtătură",
-  "settings.target.description": "Numele fișierului sau dosarului din Desktop (Fortnite.desktop, Concat), numele său vizibil (ATK HUB, Rocket League) sau o cale completă. Lăsat gol, blocul listează ce este disponibil.",
-  "settings.icon_size.label": "Dimensiune pictogramă",
-  "settings.icon_size.description": "Latura pictogramei în pixeli logici.",
-  "settings.show_name.label": "Afișează numele",
-  "settings.show_name.description": "Desenează numele sub pictogramă.",
-  "ui.choose": "Alege o scurtătură din setările widgetului (câmpul Scurtătură). Între timp, dă clic pe orice element pentru a-l lansa:",
-  "ui.empty": "Dosarul Desktop este gol",
-  "ui.missing": "Dosarul Desktop nu a fost găsit",
-  "ui.not_found": "Pe Desktop nu există nimic numit {target}",
-  "ui.ambiguous": "Mai multe elemente de pe Desktop corespund {target}: scrie numele fișierului",
-  "ui.error.title": "Nu s-a putut lansa"
+  "settings": {
+    "target": {
+      "label": "Scurtătură",
+      "description": "Numele fișierului sau dosarului din Desktop (Fortnite.desktop, Concat), numele său vizibil (ATK HUB, Rocket League) sau o cale completă. Lăsat gol, blocul listează ce este disponibil."
+    },
+    "icon_size": {
+      "label": "Dimensiune pictogramă",
+      "description": "Latura pictogramei în pixeli logici."
+    },
+    "show_name": {
+      "label": "Afișează numele",
+      "description": "Desenează numele sub pictogramă."
+    }
+  },
+  "ui": {
+    "choose": "Alege o scurtătură din setările widgetului (câmpul Scurtătură). Între timp, dă clic pe orice element pentru a-l lansa:",
+    "empty": "Dosarul Desktop este gol",
+    "missing": "Dosarul Desktop nu a fost găsit",
+    "not_found": "Pe Desktop nu există nimic numit {target}",
+    "ambiguous": "Mai multe elemente de pe Desktop corespund {target}: scrie numele fișierului",
+    "error": {
+      "title": "Nu s-a putut lansa"
+    }
+  }
 }

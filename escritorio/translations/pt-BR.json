@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Atalho",
-  "settings.target.description": "Nome do arquivo ou pasta na sua Área de Trabalho (Fortnite.desktop, Concat), o nome visível (ATK HUB, Rocket League) ou um caminho completo. Deixado vazio, o bloco lista o que está disponível.",
-  "settings.icon_size.label": "Tamanho do ícone",
-  "settings.icon_size.description": "Lado do ícone em pixels lógicos.",
-  "settings.show_name.label": "Mostrar nome",
-  "settings.show_name.description": "Desenha o nome abaixo do ícone.",
-  "ui.choose": "Escolha um atalho nas configurações do widget (campo Atalho). Enquanto isso, clique em qualquer item para abri-lo:",
-  "ui.empty": "A pasta Área de Trabalho está vazia",
-  "ui.missing": "Pasta Área de Trabalho não encontrada",
-  "ui.not_found": "Nada na sua Área de Trabalho se chama {target}",
-  "ui.ambiguous": "Vários itens da Área de Trabalho correspondem a {target}: digite o nome do arquivo",
-  "ui.error.title": "Não foi possível iniciar"
+  "settings": {
+    "target": {
+      "label": "Atalho",
+      "description": "Nome do arquivo ou pasta na sua Área de Trabalho (Fortnite.desktop, Concat), o nome visível (ATK HUB, Rocket League) ou um caminho completo. Deixado vazio, o bloco lista o que está disponível."
+    },
+    "icon_size": {
+      "label": "Tamanho do ícone",
+      "description": "Lado do ícone em pixels lógicos."
+    },
+    "show_name": {
+      "label": "Mostrar nome",
+      "description": "Desenha o nome abaixo do ícone."
+    }
+  },
+  "ui": {
+    "choose": "Escolha um atalho nas configurações do widget (campo Atalho). Enquanto isso, clique em qualquer item para abri-lo:",
+    "empty": "A pasta Área de Trabalho está vazia",
+    "missing": "Pasta Área de Trabalho não encontrada",
+    "not_found": "Nada na sua Área de Trabalho se chama {target}",
+    "ambiguous": "Vários itens da Área de Trabalho correspondem a {target}: digite o nome do arquivo",
+    "error": {
+      "title": "Não foi possível iniciar"
+    }
+  }
 }

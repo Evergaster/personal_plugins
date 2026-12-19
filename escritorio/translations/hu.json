@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Parancsikon",
-  "settings.target.description": "Fájl- vagy mappanév az Asztal mappában (Fortnite.desktop, Concat), a látható neve (ATK HUB, Rocket League) vagy egy teljes elérési út. Ha üresen hagyod, a blokk felsorolja az elérhető elemeket.",
-  "settings.icon_size.label": "Ikonméret",
-  "settings.icon_size.description": "Az ikon oldalhossza logikai képpontban.",
-  "settings.show_name.label": "Név megjelenítése",
-  "settings.show_name.description": "A nevet az ikon alá rajzolja.",
-  "ui.choose": "Válassz parancsikont a widget beállításaiban (Parancsikon mező). Addig bármelyik elemre kattintva elindítod:",
-  "ui.empty": "Az Asztal mappa üres",
-  "ui.missing": "Az Asztal mappa nem található",
-  "ui.not_found": "Az Asztalon nincs {target} nevű elem",
-  "ui.ambiguous": "Több elem is egyezik az Asztalon ezzel: {target} — írd be a fájlnevet",
-  "ui.error.title": "Nem sikerült elindítani"
+  "settings": {
+    "target": {
+      "label": "Parancsikon",
+      "description": "Fájl- vagy mappanév az Asztal mappában (Fortnite.desktop, Concat), a látható neve (ATK HUB, Rocket League) vagy egy teljes elérési út. Ha üresen hagyod, a blokk felsorolja az elérhető elemeket."
+    },
+    "icon_size": {
+      "label": "Ikonméret",
+      "description": "Az ikon oldalhossza logikai képpontban."
+    },
+    "show_name": {
+      "label": "Név megjelenítése",
+      "description": "A nevet az ikon alá rajzolja."
+    }
+  },
+  "ui": {
+    "choose": "Válassz parancsikont a widget beállításaiban (Parancsikon mező). Addig bármelyik elemre kattintva elindítod:",
+    "empty": "Az Asztal mappa üres",
+    "missing": "Az Asztal mappa nem található",
+    "not_found": "Az Asztalon nincs {target} nevű elem",
+    "ambiguous": "Több elem is egyezik az Asztalon ezzel: {target} — írd be a fájlnevet",
+    "error": {
+      "title": "Nem sikerült elindítani"
+    }
+  }
 }

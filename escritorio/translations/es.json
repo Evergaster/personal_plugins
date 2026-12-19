@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Acceso",
-  "settings.target.description": "Nombre del archivo o carpeta de tu Escritorio (Fortnite.desktop, Concat), su nombre visible (ATK HUB, Rocket League) o una ruta completa. Si lo dejas vacío, el bloque lista los accesos disponibles.",
-  "settings.icon_size.label": "Tamaño del icono",
-  "settings.icon_size.description": "Lado del icono en píxeles lógicos.",
-  "settings.show_name.label": "Mostrar nombre",
-  "settings.show_name.description": "Pinta el nombre debajo del icono.",
-  "ui.choose": "Elige un acceso en los ajustes del widget (ajuste Acceso). Mientras tanto, haz clic en cualquiera para abrirlo:",
-  "ui.empty": "La carpeta Escritorio está vacía",
-  "ui.missing": "No se encontró la carpeta Escritorio",
-  "ui.not_found": "No hay nada en tu Escritorio que se llame {target}",
-  "ui.ambiguous": "Hay varios en tu Escritorio que coinciden con {target}: escribe el nombre del archivo",
-  "ui.error.title": "No se pudo lanzar"
+  "settings": {
+    "target": {
+      "label": "Acceso",
+      "description": "Nombre del archivo o carpeta de tu Escritorio (Fortnite.desktop, Concat), su nombre visible (ATK HUB, Rocket League) o una ruta completa. Si lo dejas vacío, el bloque lista los accesos disponibles."
+    },
+    "icon_size": {
+      "label": "Tamaño del icono",
+      "description": "Lado del icono en píxeles lógicos."
+    },
+    "show_name": {
+      "label": "Mostrar nombre",
+      "description": "Pinta el nombre debajo del icono."
+    }
+  },
+  "ui": {
+    "choose": "Elige un acceso en los ajustes del widget (ajuste Acceso). Mientras tanto, haz clic en cualquiera para abrirlo:",
+    "empty": "La carpeta Escritorio está vacía",
+    "missing": "No se encontró la carpeta Escritorio",
+    "not_found": "No hay nada en tu Escritorio que se llame {target}",
+    "ambiguous": "Hay varios en tu Escritorio que coinciden con {target}: escribe el nombre del archivo",
+    "error": {
+      "title": "No se pudo lanzar"
+    }
+  }
 }

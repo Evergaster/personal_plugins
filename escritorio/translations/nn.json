@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Snarveg",
-  "settings.target.description": "Fil- eller mappenamn i Skrivebord-mappa di (Fortnite.desktop, Concat), det synlege namnet (ATK HUB, Rocket League) eller ein full sti. Står det tomt, listar blokka det som finst.",
-  "settings.icon_size.label": "Ikonstorleik",
-  "settings.icon_size.description": "Sida til ikonet i logiske pikslar.",
-  "settings.show_name.label": "Vis namn",
-  "settings.show_name.description": "Teiknar namnet under ikonet.",
-  "ui.choose": "Vel ein snarveg i widgetinnstillingane (feltet Snarveg). Inntil då startar eit klikk på kva element som helst det:",
-  "ui.empty": "Skrivebordsmappa er tom",
-  "ui.missing": "Fann ikkje Skrivebordsmappa",
-  "ui.not_found": "Ingenting på Skrivebordet heiter {target}",
-  "ui.ambiguous": "Fleire element på Skrivebordet passar med {target}: skriv filnamnet",
-  "ui.error.title": "Klarte ikkje å starte"
+  "settings": {
+    "target": {
+      "label": "Snarveg",
+      "description": "Fil- eller mappenamn i Skrivebord-mappa di (Fortnite.desktop, Concat), det synlege namnet (ATK HUB, Rocket League) eller ein full sti. Står det tomt, listar blokka det som finst."
+    },
+    "icon_size": {
+      "label": "Ikonstorleik",
+      "description": "Sida til ikonet i logiske pikslar."
+    },
+    "show_name": {
+      "label": "Vis namn",
+      "description": "Teiknar namnet under ikonet."
+    }
+  },
+  "ui": {
+    "choose": "Vel ein snarveg i widgetinnstillingane (feltet Snarveg). Inntil då startar eit klikk på kva element som helst det:",
+    "empty": "Skrivebordsmappa er tom",
+    "missing": "Fann ikkje Skrivebordsmappa",
+    "not_found": "Ingenting på Skrivebordet heiter {target}",
+    "ambiguous": "Fleire element på Skrivebordet passar med {target}: skriv filnamnet",
+    "error": {
+      "title": "Klarte ikkje å starte"
+    }
+  }
 }

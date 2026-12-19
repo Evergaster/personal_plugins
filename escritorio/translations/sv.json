@@ -1,14 +1,26 @@
 {
-  "settings.target.label": "Genväg",
-  "settings.target.description": "Fil- eller mappnamn i din Skrivbord-mapp (Fortnite.desktop, Concat), dess synliga namn (ATK HUB, Rocket League) eller en fullständig sökväg. Lämnas det tomt listar blocket vad som finns.",
-  "settings.icon_size.label": "Ikonstorlek",
-  "settings.icon_size.description": "Ikonens sida i logiska pixlar.",
-  "settings.show_name.label": "Visa namn",
-  "settings.show_name.description": "Ritar namnet under ikonen.",
-  "ui.choose": "Välj en genväg i widgetinställningarna (fältet Genväg). Klicka tills dess på valfritt objekt för att starta det:",
-  "ui.empty": "Skrivbordsmappen är tom",
-  "ui.missing": "Skrivbordsmappen hittades inte",
-  "ui.not_found": "Inget på Skrivbordet heter {target}",
-  "ui.ambiguous": "Flera objekt på Skrivbordet matchar {target}: skriv filnamnet",
-  "ui.error.title": "Kunde inte starta"
+  "settings": {
+    "target": {
+      "label": "Genväg",
+      "description": "Fil- eller mappnamn i din Skrivbord-mapp (Fortnite.desktop, Concat), dess synliga namn (ATK HUB, Rocket League) eller en fullständig sökväg. Lämnas det tomt listar blocket vad som finns."
+    },
+    "icon_size": {
+      "label": "Ikonstorlek",
+      "description": "Ikonens sida i logiska pixlar."
+    },
+    "show_name": {
+      "label": "Visa namn",
+      "description": "Ritar namnet under ikonen."
+    }
+  },
+  "ui": {
+    "choose": "Välj en genväg i widgetinställningarna (fältet Genväg). Klicka tills dess på valfritt objekt för att starta det:",
+    "empty": "Skrivbordsmappen är tom",
+    "missing": "Skrivbordsmappen hittades inte",
+    "not_found": "Inget på Skrivbordet heter {target}",
+    "ambiguous": "Flera objekt på Skrivbordet matchar {target}: skriv filnamnet",
+    "error": {
+      "title": "Kunde inte starta"
+    }
+  }
 }
